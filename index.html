@@ -153,12 +153,154 @@ dialog .link{display:inline-flex;align-items:center;min-height:37px;font-weight:
 }
 @media(max-height:580px) and (min-width:750px){header{display:flex}#dachwahl{margin-left:auto}#dachwahl button{padding:0 10px}}
 @media(max-height:580px) and (min-width:750px) and (max-width:854px){#dachwahl svg{display:none}}
+/* Grundrisswerkstatt */
+#raumnamen{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#raumnamen span{position:absolute;transform:translate(-50%,-50%);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:ellipsis;text-wrap:balance;text-align:center;line-height:1.2;background:#fffef6e0;border:1px solid #30453325;padding:2px 3px;font-size:11px;font-weight:730;border-radius:6px}
+#raumnamen span.einwort{display:block;white-space:nowrap}
+#ansicht[data-plan]:after{content:attr(data-plan);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:clamp(60px,12vw,165px)}
+#bearbeiten{padding:0 15px;gap:8px;color:var(--pine);background:#e6efe8}
+#bearbeiten:hover{background:#d4e6d8}
+.offen #bearbeiten{color:white;background:var(--pine)}
+#bearbeiten svg{width:19px}
+@media(max-width:1160px){#massstab{display:none}}
+@media(max-width:1010px){#kompass{display:none}}
+@media(max-width:845px){#bearbeiten .lang{display:none}#bearbeiten{padding:0 10px}}
+@media(max-width:710px){.leiste #oben{min-width:40px;padding:0 9px}.leiste #oben span{display:none}.leiste .trennlinie{display:none}.leiste .klein{width:36px}.leiste #dach{min-width:165px;padding:0 12px}}
+@media(max-width:570px){.leiste #plus,.leiste #minus{display:none}.leiste #dach{min-width:145px;padding:0 7px}.leiste #bearbeiten{padding:0 8px;font-size:13px}.leiste #oben{min-width:33px;padding:0 5px}.leiste #reset{width:33px}}
+@media(max-width:370px){#bearbeiten svg{display:none}.leiste button{font-size:12px}.leiste #dach{min-width:131px;font-size:12px}.leiste #bearbeiten{font-size:12px;padding:0 6px}}
+#editor{position:fixed;inset:0;background:#f2f4ef;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;--seitlich:clamp(14px,2.5vw,42px);--rand:1px solid var(--line);user-select:none;-webkit-user-select:none}
+#editor button,[id^=p-] .dialoginhalt button{border-radius:10px;min-height:39px;padding:0 12px;gap:7px;white-space:nowrap;font-size:13px}
+#editor button svg{width:19px;height:19px;stroke-width:1.8}
+#editor input,[id^=p-] input{font:inherit;font-weight:680;color:var(--ink);background:white;border:1px solid #cbd4ce;border-radius:9px;padding:9px 11px;min-width:0;outline-offset:2px;outline-color:var(--pine);user-select:text;-webkit-user-select:text}
+#editor .p-primaer,[id^=p-] .dialoginhalt .p-primaer{background:var(--pine);color:white;border:1px solid var(--pine);padding-inline:17px}
+#editor .p-primaer:hover,[id^=p-] .dialoginhalt .p-primaer:hover{background:#143b30}
+.p-rahmen,#editor #p-entwuerfe{border:1px solid var(--line);background:#fff}
+.p-gefahr{color:#a33726}
+.p-kopf,.p-bar,.p-gruppe,.p-eigenschaften,.p-eigenschaften>div,.p-eigenschaften label,#p-schieben,#p-farben,.p-befehle,.p-eintrag{display:flex;align-items:center;gap:10px}
+.p-kopf{padding:max(env(safe-area-inset-top),15px) var(--seitlich) 15px;background:#fefefb;border-bottom:var(--rand);z-index:2}
+#editor #p-entwuerfe{background:#edf3ed;color:var(--pine);min-height:44px}
+#editor #p-entwuerfe:hover{background:#e1ece1}
+#editor #p-entwuerfe .p-pfeil{width:15px}
+.p-titel{display:grid;align-content:center;line-height:1.3;gap:3px;min-width:0;flex:1;margin-left:7px}
+.p-titel strong{font-size:16px;letter-spacing:-.025em;font-weight:770;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-titel small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#editor #p-drei,#editor #p-teilen{min-height:44px;font-size:14px}
+#editor #p-hilfe{padding-inline:8px}
+.p-bar{padding:14px var(--seitlich) 8px;display:grid;grid-template-columns:1fr auto 1fr;position:relative;z-index:1}
+.p-gruppe{gap:2px;justify-self:start;box-shadow:0 3px 9px #26423208;background:#ffffffef;border:var(--rand);border-radius:14px;padding:4px}
+.p-einblenden{justify-self:end}
+#editor .p-historie button,#editor .p-zoom button{padding:0 10px}
+#editor .p-werkzeuge button[aria-pressed=true]{color:white;background:var(--pine)}
+#editor .p-werkzeuge [data-werkzeug=weg][aria-pressed=true]{background:#a4462c}
+#editor .p-einblenden button{color:#65756b}
+#editor .p-einblenden button[aria-pressed=true]{color:var(--pine);background:#e5efe6}
+#editor .p-zoom{position:fixed;right:var(--seitlich);bottom:calc(105px + env(safe-area-inset-bottom))}
+.p-papier{position:relative;min-height:0;overflow:hidden}
+#planbild{width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
+#planbild:focus:not(:focus-visible){outline:none}
+#p-feldinfo,#plan-meldung{pointer-events:none;position:absolute;top:12px;left:50%;transform:translateX(-50%);border-radius:12px;padding:9px 16px;background:var(--pine);color:white;text-align:center;box-shadow:var(--elevate);max-width:90%;font-size:13px;z-index:1}
+#p-feldinfo.fehler,#plan-meldung.fehler{background:#9a462f}
+#plan-meldung{position:fixed;top:auto;bottom:calc(116px + var(--safe-b));z-index:10}
+.p-nord,.p-blattname{pointer-events:none;position:absolute;bottom:20px;color:#53675d;font-size:12px;font-weight:650;background:#f2f4efdb;border-radius:6px;padding:5px 9px}
+.p-nord{display:flex;align-items:center;gap:4px;left:var(--seitlich)}
+.p-nord svg{transform:rotate(-90deg);width:21px;height:21px}
+.p-papier.hoch .p-nord{flex-direction:column}.p-papier.hoch .p-nord svg{transform:none}
+.p-blattname{left:50%;transform:translateX(-50%);white-space:nowrap}
+.p-eigenschaften{height:calc(82px + env(safe-area-inset-bottom));background:#fffefa;border-top:var(--rand);justify-content:center;position:relative;z-index:1;padding:8px 50px calc(8px + env(safe-area-inset-bottom)) var(--seitlich)}
+.p-eigenschaften>div{gap:18px;justify-content:center;flex-wrap:wrap}
+.p-eigenschaften label,.p-eigenschaften small,.p-eigenschaften #p-tip{font-size:13px;font-weight:620;color:var(--muted)}
+#p-tip{gap:9px;line-height:1.55;max-width:750px;flex-wrap:nowrap}
+#p-tip svg{width:19px;color:var(--pine)}
+#p-laenge,#p-breite{width:90px}#p-raumname{width:200px}
+#p-schieben small{font-size:12px;min-width:32px;text-align:center}
+#editor #p-schieben button{font-size:18px;min-width:38px;padding:0 6px}
+#editor #p-abwahl{position:absolute;right:var(--seitlich);padding:0 7px}
+#editor #p-farben{gap:8px}
+#editor #p-farben button{border-radius:50%;height:29px;width:29px;padding:0;min-height:0;border:1px solid #293a2823;background:var(--farbe);box-shadow:0 1px 2px #1936310a}
+#editor #p-farben button[aria-pressed=true]{outline:2px solid var(--pine);outline-offset:2px}
+#editor #p-farben button[aria-pressed=true]:after{content:'✓';font-size:15px;font-weight:780}
+#editor #p-farben button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#editor #p-durchgang[aria-pressed=true]{background:#e2ede4;border-color:#99b49e;color:var(--pine)}
+[id^=p-] .schliessen{font-size:23px;font-weight:450}
+[id^=p-] .dialoginhalt label{display:block;font-weight:690;color:var(--ink);margin-top:14px}
+[id^=p-] .dialoginhalt input{width:100%;margin:4px 0 10px;font-size:14px}
+#p-url{font-weight:500;color:#466258}
+.p-befehle{flex-wrap:wrap;margin:8px 0 15px;gap:7px}
+#p-liste{margin-bottom:15px;max-height:28dvh;overflow-y:auto}
+.p-eintrag{border-bottom:1px solid var(--line);padding:3px;gap:4px}
+#p-liste .p-eintrag button:first-child{flex:1;min-width:0;justify-content:flex-start;color:var(--ink);white-space:normal;text-align:left;overflow-wrap:anywhere}
+#p-liste .p-eintrag button[aria-current=true]{background:#e3efe5}
+#p-liste .p-eintrag button[aria-current=true]:before{content:'✓';color:var(--pine)}
+#p-liste .p-eintrag button:last-child:not(:first-child){font-size:20px;font-weight:500}
+#p-archiv #p-reset{white-space:normal;padding:8px 0;text-align:left}
+#p-beispiele summary{font-weight:730;color:var(--pine);cursor:pointer;padding-block:7px}
+#p-hilfe-vorlage{margin-top:14px}
+@media(max-width:1099px){#editor .p-werkzeuge button{padding-inline:8px;gap:5px}#editor .p-einblenden button{padding-inline:8px}.p-bar{grid-template-columns:auto 1fr auto}.p-werkzeuge{justify-self:center}.p-eigenschaften>div{gap:9px}}
+@media(max-width:910px){
+ .p-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 8px 2px}
+ .p-werkzeuge{order:-1;flex-basis:100%;justify-content:center;gap:4px}
+ #editor .p-werkzeuge button{flex:1}
+ .p-gruppe{padding:3px}.p-einblenden{margin:0 auto}
+ #editor .p-zoom{position:static}
+ #editor .p-bar button{min-height:33px}
+ .p-kopf{gap:6px;padding-block:9px}
+ .p-titel{margin-left:1px}
+ .p-eigenschaften{height:calc(105px + env(safe-area-inset-bottom));padding-right:42px}
+ .p-eigenschaften>div{gap:8px 12px}.p-eigenschaften label{gap:7px}
+ #p-raum{max-width:550px}
+ #editor #p-abwahl{right:6px;top:10px}
+ .p-blattname{display:none}.p-nord{left:8px;bottom:6px}
+ #p-vorlage span{display:none}
+}
+@media(max-width:710px){
+ #editor{--seitlich:9px}
+ .p-kopf{gap:4px}#editor .p-kopf button{padding:0 9px;min-height:39px!important}
+ #p-entwuerfe>svg:not(.p-pfeil),#p-teilen span,#p-drei svg,#p-art{display:none}
+ #editor #p-hilfe{padding:0 6px}
+ #editor .p-werkzeuge button{flex-direction:column;gap:3px;font-size:11px;padding:5px 1px;min-width:0}
+ #editor .p-bar button{min-height:34px;padding:0 7px;gap:4px;font-size:12px}
+ #editor .p-bar button svg{width:17px;height:17px}
+ #editor .p-bar .p-werkzeuge svg{width:19px;height:19px}
+ .p-bar{gap:6px;padding:8px 6px 3px}.p-gruppe{gap:1px}
+ #editor .p-historie button,#editor .p-zoom button{padding:0 7px}
+ #editor .p-einblenden button{padding-inline:6px}
+ .p-titel strong{font-size:13px}.p-titel small{font-size:10px}
+ #p-schieben{gap:6px}#p-schieben small{font-size:11px}
+ #editor .p-eigenschaften input,[id^=p-] .dialoginhalt input{font-size:16px;padding:6px 7px}
+ #editor .p-eigenschaften button{padding-inline:8px;font-size:12px;min-height:35px}
+ #editor #p-raumname{width:145px}#editor #p-breite,#editor #p-laenge{width:65px}
+ #p-raum label,#p-bauteil label{font-size:12px}#p-flaeche{font-size:12px}
+ #editor #p-farben{gap:7px}#editor #p-farben button{width:27px;height:27px}
+ .p-eigenschaften>div{gap:8px}.p-eigenschaften #p-tip{font-size:12px}
+ #p-feldinfo,#plan-meldung{font-size:12px;min-width:200px;max-width:96%;padding:7px 12px}
+}
+@media(max-width:540px){
+ #p-vorlage{display:none}#editor #p-entwuerfe{gap:3px;font-size:12px;padding-inline:7px}
+ #editor #p-drei{font-size:12px;padding-inline:8px}#editor #p-teilen{padding-inline:7px}
+ .p-kopf{padding-top:max(env(safe-area-inset-top),8px)}
+}
+@media(max-width:390px){
+ #editor .p-einblenden svg,#p-loeschen svg{display:none}#editor .p-eigenschaften button{padding-inline:6px}
+ #editor #p-raumname{width:118px}.p-eigenschaften>div{gap:6px}#editor #p-farben button{width:25px;height:25px}
+ #editor #p-vor,#editor #p-nach{min-width:32px}
+}
+@media(max-width:350px){#p-hilfe,#p-entwuerfe .p-pfeil,.p-nord{display:none}#editor .p-werkzeuge button{font-size:10px}#editor .p-zoom button,#editor .p-historie button{padding-inline:5px}#editor #p-raumname{width:96px}}
+@media(max-height:540px) and (min-width:580px){
+ .p-kopf{padding:4px 9px}.p-bar{padding:3px 8px;display:flex;flex-wrap:nowrap;gap:6px}.p-werkzeuge{flex:1;order:0}
+ #editor .p-kopf button,#editor .p-bar button{min-height:29px!important;padding:2px 5px;font-size:12px}
+ #editor .p-werkzeuge button{font-size:0;gap:0}#editor .p-zoom{position:static}
+ .p-eigenschaften{height:63px}.p-eigenschaften>div{gap:6px;max-width:none}#p-raum label,#p-bauteil label{font-size:0}
+ #editor #p-farben button{width:23px;height:23px}#editor .p-eigenschaften input{font-size:14px;width:74px}
+ .p-nord,.p-blattname,#p-art{display:none}
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="laedt">
 <main aria-label="3D-Gebäudemodell">
   <canvas id="modell" tabindex="0" aria-label="Wukania – 3D-Modell. Zum Drehen ziehen, mit der rechten Maustaste verschieben, mit dem Mausrad zoomen."></canvas>
+  <div id="raumnamen" aria-hidden="true"></div>
   <div id="laden" role="status">Modell wird aufgebaut …</div>
   <div id="fehler" hidden><img id="ersatzbild" alt=""><p id="hinweis"></p></div>
   <noscript>Zum Öffnen des 3D-Modells bitte JavaScript im Browser aktivieren.</noscript>
@@ -209,6 +351,9 @@ dialog .link{display:inline-flex;align-items:center;min-height:37px;font-weight:
         <svg viewBox="0 0 26 26" aria-hidden="true"><path id="dach-kontur" d="m3 18 10-7 10 7M5 17v6h16v-6"/><path class="ab" d="M13 7V2m-3 3 3-3 3 3"/><path class="auf" d="M13 2v5m-3-3 3 3 3-3"/></svg>
         <span>Dach abnehmen</span>
       </button>
+      <button id="bearbeiten" aria-label="Grundriss bearbeiten" aria-keyshortcuts="B" aria-controls="editor">
+        <svg viewBox="0 0 24 24"><path d="M12 4H3v17h17v-8M3 12h4m5 5 1-4L21 5l-3-3-8 8-1 4 4-1m2-8 3 3"/></svg><span>Grundriss<span class="lang"> bearbeiten</span></span>
+      </button>
       <button id="oben" aria-label="Draufsicht" aria-pressed="false" aria-keyshortcuts="T">
         <svg class="plan" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 14h6m4 0h8M9 3v6m6 5v7"/></svg>
         <svg class="raum" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5"/></svg>
@@ -229,6 +374,110 @@ dialog .link{display:inline-flex;align-items:center;min-height:37px;font-weight:
     <div id="massstab" aria-hidden="true"><span id="meter">5 m</span><div id="skala"></div></div>
   </footer>
 </main>
+<section id="editor" aria-label="Grundriss bearbeiten – 2. Obergeschoss" hidden>
+  <div class="p-kopf">
+    <button id="p-entwuerfe" aria-haspopup="dialog" aria-label="Entwürfe verwalten" title="Entwürfe verwalten">
+      <svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg>
+      <span>Entwürfe</span><svg class="p-pfeil" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+    </button>
+    <div class="p-titel"><strong id="p-name"></strong><small id="p-status" aria-live="polite"></small></div>
+    <button id="p-vorlage" title="Planvorlage ansehen" aria-label="Planvorlage ansehen"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h6m5 0h7M9 3v6m6 4v8"/></svg><span>Vorlage</span></button>
+    <button id="p-hilfe" aria-label="Hilfe zum Grundriss-Editor" title="Hilfe zum Grundriss-Editor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.75 2.75 0 1 1 4.4 2.3c-1.3.83-1.8 1.25-1.8 2.58M12 16.8v.1"/></svg></button>
+    <button id="p-teilen" class="p-rahmen" title="Teilen und exportieren" aria-label="Teilen und exportieren"><svg viewBox="0 0 24 24"><path d="M12 14V3M8 7l4-4 4 4M6.5 10H4v11h16V10h-2.5"/></svg><span>Teilen</span></button>
+    <button id="p-drei" class="p-primaer" aria-label="3D-Ansicht des Entwurfs" title="Entwurf in 3D ansehen"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5"/></svg><span id="p-drei-text">3D-Ansicht</span></button>
+  </div>
+  <div class="p-bar">
+    <div class="p-gruppe p-historie">
+      <button id="p-undo" aria-label="Rückgängig" title="Rückgängig (Strg + Z)" disabled><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v2"/></svg></button>
+      <button id="p-redo" aria-label="Wiederholen" title="Wiederholen (Strg + Umschalt + Z)" disabled><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v2"/></svg></button>
+    </div>
+    <div class="p-gruppe p-werkzeuge" role="group" aria-label="Werkzeuge">
+      <button data-werkzeug="wahl" aria-pressed="true" title="Wände und Türen auswählen oder verschieben (V)"><svg viewBox="0 0 24 24"><path d="m4 3 16 8-7 2-3 7L4 3Zm9 11 6 6"/></svg>Auswahl</button>
+      <button data-werkzeug="wand" title="Wand zeichnen (W)" aria-label="Wand zeichnen"><svg viewBox="0 0 24 24"><path d="M4 4h6v10h10v6H4ZM15 7h6m-3-3v6"/></svg>Wand</button>
+      <button data-werkzeug="tuer" title="Tür einsetzen (T)" aria-label="Tür einsetzen"><svg viewBox="0 0 24 24"><path d="M2 19h4V5a13 13 0 0 1 13 13v1h3M6 5h2v14H6Z"/></svg>Tür</button>
+      <button data-werkzeug="raum" title="Raum benennen und einfärben (R)" aria-label="Raum benennen und einfärben"><svg viewBox="0 0 24 24"><path d="m5 4 12 12M7 6 3 10a2 2 0 0 0 0 3l7 7a2 2 0 0 0 3 0l6-6L9 4M4 13h12M20 17q-4 5 0 5t0-5Z"/></svg>Raum</button>
+      <button data-werkzeug="weg" title="Wand oder Tür löschen (L)" aria-label="Wand oder Tür löschen"><svg viewBox="0 0 24 24"><path d="M3 6h18m-14 0 1 15h8l1-15M9 6V3h6v3M11 10v7m2-7v7"/></svg>Löschen</button>
+      <button data-werkzeug="hand" title="Plan verschieben (H)" aria-label="Plan verschieben"><svg viewBox="0 0 24 24"><path d="M7 12V6a1.55 1.55 0 0 1 3 0v5-7a1.55 1.55 0 0 1 3 0v7-6a1.55 1.55 0 0 1 3 0v7-4a1.6 1.6 0 0 1 3.2 0v7a7 7 0 0 1-7 7h-1c-3.3 0-5-3.3-8-8a1.65 1.65 0 0 1 2.5-2L7 14Z"/></svg>Hand</button>
+    </div>
+    <div class="p-gruppe p-einblenden">
+      <button id="p-raster" aria-pressed="true" aria-label="10-cm-Raster" title="10-cm-Raster und Einrasten umschalten"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4ZM4 9h16M4 15h16M9 4v16m6-16v16"/></svg>10 cm</button>
+      <button id="p-masse" aria-pressed="true" title="Maße und Flächen einblenden"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3Zm4 0v5m4-5v3m4-3v5m3-5v3"/></svg>Maße</button>
+    </div>
+    <div class="p-gruppe p-zoom">
+      <button id="p-minus" title="Verkleinern" aria-label="Plan verkleinern"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="p-fit" title="Ganzen Grundriss zeigen" aria-label="Ganzen Grundriss zeigen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6M7 9h10v6H7z"/></svg></button>
+      <button id="p-plus" title="Vergrößern" aria-label="Plan vergrößern"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+  </div>
+  <div class="p-papier">
+    <canvas id="planbild" tabindex="0" aria-label="Grundriss des 2. Obergeschosses. Wände und Türen ziehen, Räume anklicken."></canvas>
+    <div id="p-feldinfo" hidden></div>
+    <div class="p-nord" aria-hidden="true"><b>N</b><svg viewBox="0 0 24 24"><path d="M12 2 4 21l8-4 8 4Z"/><path fill="currentColor" d="M12 2v15l-8 4Z"/></svg></div>
+    <span class="p-blattname">2. Obergeschoss · Maße ca.</span>
+  </div>
+  <div class="p-eigenschaften">
+    <div id="p-tip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7v.1"/></svg><span id="p-anweisung"></span></div>
+    <div id="p-bauteil" hidden>
+      <strong id="p-art"></strong>
+      <label id="p-laenge-feld">Länge <input id="p-laenge" type="number" inputmode="decimal" min="0.24" max="43.56" step="0.01"> m</label>
+      <label id="p-breite-feld">Breite <input id="p-breite" type="number" inputmode="numeric" min="60" max="200" step="1"> cm</label>
+      <button id="p-umkehren" class="p-rahmen" title="Öffnungsrichtung wechseln">Tür drehen</button>
+      <button id="p-durchgang" class="p-rahmen">Durchgang</button>
+      <div id="p-schieben"><button id="p-vor" aria-label="Nach links" class="p-rahmen">←</button><small id="p-schritt">10 cm</small><button id="p-nach" aria-label="Nach rechts" class="p-rahmen">→</button></div>
+      <button id="p-loeschen" class="p-gefahr"><svg viewBox="0 0 24 24"><path d="M4 6h16m-14 0 2 15h8l2-15M9 6V3h6v3m-5 4v7m4-7v7"/></svg>Löschen</button>
+    </div>
+    <div id="p-raum" hidden>
+      <label>Raumname <input type="text" id="p-raumname" maxlength="40" autocomplete="off" placeholder="z. B. Küche"></label>
+      <strong id="p-flaeche"></strong>
+      <div id="p-farben" role="group" aria-label="Raumfarbe"></div>
+    </div>
+    <button id="p-abwahl" aria-label="Auswahl aufheben" title="Auswahl aufheben (Esc)" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</section>
+<div id="plan-meldung" role="status" hidden></div>
+<input type="file" id="p-datei" accept=".json,application/json" hidden>
+<dialog id="p-archiv" aria-labelledby="p-archivtitel">
+  <div class="dialogkopf"><h2 id="p-archivtitel">Meine Entwürfe</h2><button class="schliessen" aria-label="Schließen" autofocus>×</button></div>
+  <div class="dialoginhalt">
+    <p>Eigene Entwürfe bleiben in diesem Browser. Das Original ist jederzeit verfügbar.</p>
+    <form id="p-benennung"><label>Name des Entwurfs<input type="text" id="p-dateiname" maxlength="50" autocomplete="off"></label>
+      <div class="p-befehle"><button type="submit" class="p-primaer">Als Kopie speichern</button><button type="button" id="p-umbenennen" class="p-rahmen">Umbenennen</button></div>
+    </form>
+    <h3>Entwurf öffnen</h3>
+    <div id="p-liste"></div>
+    <details id="p-beispiele"><summary>Raumideen als neuen Entwurf nutzen</summary>
+      <div class="p-befehle"><button class="p-rahmen" data-beispiel="einzel">Einzelzimmer</button><button class="p-rahmen" data-beispiel="wg">Wohngemeinschaften</button><button class="p-rahmen" data-beispiel="gemeinsam">Gemeinschaftsflächen</button></div>
+    </details>
+    <div class="p-befehle"><button id="p-leer" class="p-rahmen">Ohne Innenwände starten</button><button id="p-import" class="p-rahmen">Datei importieren</button></div>
+    <button id="p-reset" class="p-gefahr">Original im aktuellen Entwurf wiederherstellen</button>
+  </div>
+</dialog>
+<dialog id="p-ausgabe" aria-labelledby="p-ausgabetitel">
+  <div class="dialogkopf"><h2 id="p-ausgabetitel">Teilen und exportieren</h2><button class="schliessen" aria-label="Schließen" autofocus>×</button></div>
+  <div class="dialoginhalt">
+    <p>Der Link enthält eine Kopie des aktuellen Entwurfs. Wer ihn öffnet, kann einen eigenen Entwurf daraus machen.</p>
+    <label>Link zum Entwurf<input id="p-url" readonly type="text" spellcheck="false"></label>
+    <button class="p-primaer" id="p-kopieren">Link kopieren</button>
+    <h3>Auf diesem Gerät speichern</h3>
+    <div class="p-befehle"><button class="p-rahmen" id="p-png">Grundriss als PNG</button><button class="p-rahmen" id="p-json">Entwurf als JSON</button></div>
+    <p>Die JSON-Datei kannst du unter „Entwürfe“ auch auf einem anderen Gerät importieren.</p>
+  </div>
+</dialog>
+<dialog id="p-anleitung" aria-labelledby="p-anleitungtitel">
+  <div class="dialogkopf"><h2 id="p-anleitungtitel">Grundriss bearbeiten</h2><button class="schliessen" aria-label="Schließen" autofocus>×</button></div>
+  <div class="dialoginhalt">
+    <p>Die erste Änderung erzeugt eine eigene Kopie. Außenwände, Fenster und Treppenhaus sind fest.</p>
+    <h3>Wände und Türen</h3>
+    <p>Mit „Auswahl“ eine Wand oder Tür ziehen. An den runden Endpunkten kannst du die Wandlänge ändern. Mit „Wand“ horizontal oder vertikal ziehen oder Anfang und Ende antippen. Mit „Tür“ eine Wand antippen. „Löschen“ entfernt auch die Türen einer gelöschten Wand.</p>
+    <h3>Räume und Maße</h3>
+    <p>Raum anklicken, Namen und Farbe wählen. Geschlossene Bereiche erhalten automatisch eine Fläche. Türen und Durchgänge trennen die Flächen. Die Maße sind Näherungen aus der Planvorlage.</p>
+    <h3>Navigieren</h3>
+    <p>Mausrad oder zwei Finger zum Zoomen. „Hand“ oder rechte Maustaste zum Verschieben. Das Raster rastet alle 10 cm ein, an Wandanschlüssen auch dazwischen.</p>
+    <h3>Tastatur</h3><p>V Auswahl · W Wand · T Tür · R Raum · L Löschen · H Hand. Pfeiltasten verschieben die Auswahl, Entf löscht. Strg + Z macht rückgängig, Strg + Y wiederholt. Esc bricht ab.</p>
+    <button class="link" id="p-hilfe-vorlage">Planvorlage ansehen →</button>
+  </div>
+</dialog>
+
 <dialog id="infos" aria-labelledby="info-titel">
   <div class="dialogkopf"><h2 id="info-titel">Modell und Bedienung</h2><button class="schliessen" aria-label="Schließen" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div class="dialoginhalt">
@@ -237,7 +486,7 @@ dialog .link{display:inline-flex;align-items:center;min-height:37px;font-weight:
     <h3>Dachformen und Terrasse</h3>
     <p>„Dachterrasse“ zeigt beim Satteldach eine in die westliche Dachfläche eingelassene Terrasse und beim Flachdach ein größeres Holzdeck. Beim Wechsel der Dachform bleibt deine Auswahl erhalten.</p>
     <h3>2. Obergeschoss</h3>
-    <p>„Dach abnehmen“ öffnet den Hauptbau auf Höhe der Fenster. Die niedrigen Schnittwände zeigen die Räume, Türen und den Treppenlauf. Für den Blick direkt von oben wähle „Draufsicht“.</p>
+    <p>„Dach abnehmen“ zeigt die Räume und den Treppenlauf. Mit „Grundriss bearbeiten“ entwirfst du deine eigene Aufteilung und kannst sie in 3D ansehen. Die Entwürfe werden in deinem Browser gespeichert.</p>
     <h3>Steuerung</h3>
     <dl class="tasten">
       <dt>Drehen</dt><dd>Ziehen</dd><dt>Verschieben</dt><dd>Rechte Maustaste oder zwei Finger</dd>
@@ -245,6 +494,7 @@ dialog .link{display:inline-flex;align-items:center;min-height:37px;font-weight:
       <dt>Detail ansehen</dt><dd>Doppelklick auf das Gebäude</dd>
       <dt>Dachform · Abnehmen / Aufsetzen</dt><dd>F · D</dd>
       <dt>Dachterrasse</dt><dd>Umschalt + T</dd>
+      <dt>Grundriss bearbeiten</dt><dd>B</dd>
       <dt>Draufsicht · Zurücksetzen</dt><dd>T · R</dd>
     </dl>
     <button id="zum-plan" class="link">Grundriss der Vorlage ansehen <span aria-hidden="true">→</span></button>
@@ -894,87 +1144,92 @@ function aufbauen(THREE, bilder) {
   szene.add(dachGruppe);
 
   // ----- Raumaufteilung nach 2.OG.png ----------------------------------------
-  // Abstände von der nördlichen Giebelwand, in Metern. Die Aufteilung der beiden
-  // Flurseiten ist unterschiedlich; die Achsen stammen vom entzerrten Grundriss.
-  const west = {
-    achsen:[0,3.89,5.65,8.43,11.15,14.08,17.05,20.15,22.98,28.94,31.93,34.88,37.9,40],
-    tueren:[2.56,4.82,7.17,9.8,12.6,15.6,18.63,21.61,25.05,30.42,33.42,36.39,38.64]
-  };
-  const ost = {
-    achsen:[0,5.72,8.55,11.18,17.12,20.08,23.07,26.02,28.97,31.94,34.89,37.88,40],
-    tueren:[2.57,7.16,9.82,16.44,18.57,21.6,24.57,27.46,30.43,33.37,36.38,38.64]
-  };
-  const schnitt = og+1.39, flur = .755, trenn = .144, linie = 0x49433a;
+  const schnitt = og+1.39, linie = 0x49433a;
   const eichenholz = 0xb88753;
   const flurfarbe = 0xb9c4b8;
   // Randabdunklung lässt die Fußpunkte auch in der senkrechten Draufsicht lesbar.
-  function fussboden(x0,x1,z0,z1,mat,wert) {
-    const k=.29;
+  function fussboden(teil,x0,x1,z0,z1,mat,wert,kante) {
+    const k=kante?Math.min(.29,(x1-x0)*.24,(z1-z0)*.24):0;
     const ecken = d => [[x0+d,og,z0+d],[x0+d,og,z1-d],[x1-d,og,z1-d],[x1-d,og,z0+d]];
     const a=ecken(0), b=ecken(k);
-    innen.flaeche(mat,wert,b);
-    for (let i=0;i<4;i++) {
+    teil.flaeche(mat,wert,b);
+    for (let i=0;k&&i<4;i++) {
       const j=(i+1)%4;
-      innen.flaeche(mat,wert,[a[i],a[j],b[j],b[i]],null,[.56,.56,1,1]);
+      teil.flaeche(mat,wert,[a[i],a[j],b[j],b[i]],null,[.56,.56,1,1]);
     }
   }
-  function innenwand(x0,x1,z0,z1) {
-    innen.kasten(x0,x1,og-.009,schnitt,z0,z1,matt,0xfff8e8,[.62,.62,1,1]);
-    innen.kasten(x0-.001,x1+.001,schnitt,schnitt+.019,z0-.002,z1+.002,matt,linie);
-    innen.kasten(x0-.011,x1+.011,og,og+.082,z0-.011,z1+.011,matt,0x927d60);
+  function innenwand(teil,w,a,b) {
+    const q=Plan.rechteck(w,a,b), x0=q.x0/100-halb,x1=q.x1/100-halb,z0=q.z0/100,z1=q.z1/100;
+    teil.kasten(x0,x1,og-.009,schnitt,z0,z1,matt,0xfff8e8,[.62,.62,1,1]);
+    teil.kasten(x0-.001,x1+.001,schnitt,schnitt+.019,z0-.002,z1+.002,matt,linie);
+    teil.kasten(x0-.011,x1+.011,og,og+.082,z0-.011,z1+.011,matt,0x927d60);
   }
-  function zimmertuer(x,seite,w) {
-    const z = seite*(flur+trenn/2), a = x-w/2, b=x+w/2;
-    for (const u of [a,b]) {
-      innen.quader(u,z,og,schnitt+.023,.074,trenn+.051,matt,0x80593c);
-      innen.quader(u,z,schnitt+.022,schnitt+.026,.069,trenn+.039,matt,0x644532);
+  function zimmertuer(teil,wand,t) {
+    const u=t.u/100, w=t.b/100, trenn=wand.d/100, seite=t.s;
+    const h=wand.v?-pi/2:0;
+    const punkt=(l,v=0)=>wand.v?[wand.p/100+v-halb,l]:[l-halb,wand.p/100+v];
+    teil.quader(...punkt(u),og-.016,og+.009,w,trenn+.026,matt,0xab8e69,h);
+    if(!seite) return;
+    for(const s of [-1,1]) {
+      const [x,z]=punkt(u+s*w/2);
+      teil.quader(x,z,og,schnitt+.023,.074,trenn+.051,matt,0x80593c,h);
+      teil.quader(x,z,schnitt+.022,schnitt+.026,.069,trenn+.039,matt,0x644532,h);
     }
-    innen.quader(x,z,og-.014,og+.013,w,trenn+.026,matt,0xa88861);
-    const laenge = w-.083, alpha = 73*grad;
-    const pos = (l,v=0) => [a+.044+l*Math.cos(alpha)-v*Math.sin(alpha),z+seite*(.064+l*Math.sin(alpha)+v*Math.cos(alpha))];
+    const laenge=w-.083, alpha=73*grad, winkel=h+(wand.v?1:-1)*seite*alpha;
+    const pos=(l,v=0)=>punkt(u-w/2+.044+l*Math.cos(alpha)-v*Math.sin(alpha),seite*(.064+l*Math.sin(alpha)+v*Math.cos(alpha)));
     const [cx,cz] = pos(laenge/2);
-    innen.quader(cx,cz,og+.028,schnitt-.03,laenge,.052,matt,0xc1905a,-seite*alpha,[.78,.78,1,1]);
-    innen.quader(cx,cz,schnitt-.03,schnitt-.019,laenge,.061,matt,0x785133,-seite*alpha);
+    teil.quader(cx,cz,og+.028,schnitt-.03,laenge,.052,matt,0xc1905a,winkel,[.78,.78,1,1]);
+    teil.quader(cx,cz,schnitt-.03,schnitt-.019,laenge,.061,matt,0x785133,winkel);
     const [x1,z1]=pos(laenge-.08,-.068), [x2,z2]=pos(laenge-.08,.068);
-    innen.stab([x1,og+.96,z1],[x2,og+.96,z2],.028,metall,0x594c36);
+    teil.stab([x1,og+.96,z1],[x2,og+.96,z2],.028,metall,0x594c36);
     for (const v of [-.068,.068]) {
       const [x3,z3]=pos(laenge-.17,v), [x4,z4]=pos(laenge-.06,v);
-      innen.stab([x3,og+.96,z3],[x4,og+.96,z4],.017,metall,0xc8b399);
+      teil.stab([x3,og+.96,z3],[x4,og+.96,z4],.017,metall,0xc8b399);
     }
   }
-  fussboden(-21.96,18.02,-flur,flur,putz,flurfarbe);
+  // Nur veränderliche Bauteile neu konstruieren. Die Außenhülle, Fenster und
+  // Treppe bleiben im festen Teil des Schnittmodells.
+  let ausbau;
+  function baueEntwurf(daten) {
+    const neu=new Bauteile('Wände, Türen und Böden des Entwurfs');
+    for(const r of daten.raeume) {
+      if(r.treppe) continue;
+      const farbig=r.farbe!==0;
+      const wert=farbig?parseInt(Plan.farben[r.farbe][1].slice(1),16):r.flur?flurfarbe:ton(0xfff1da,1+.065*Math.sin(r.nummer*17));
+      for(const q of r.teile) fussboden(neu,q.x0/100-halb,q.x1/100-halb,q.z0/100,q.z1/100,farbig||r.flur?putz:dielen,wert,r.teile.length===1);
+    }
+    for(const w of daten.waende) {
+      let a=w.a;
+      for(const t of [...w.tueren].sort((a,b)=>a.u-b.u)) {
+        innenwand(neu,w,a,t.u-t.b/2);
+        zimmertuer(neu,w,t);
+        a=t.u+t.b/2;
+      }
+      innenwand(neu,w,a,w.b);
+    }
+    if(ausbau) {
+      ausbau.removeFromParent();
+      for(const m of ausbau.children) {m.geometry.dispose();m.material.dispose();}
+    }
+    ausbau=neu.bauen();
+    zimmer.add(ausbau);
+    renderer.shadowMap.needsUpdate=true;
+    $('raumnamen').replaceChildren();
+    for(const r of daten.raeume) if(r.name) {
+      const s=document.createElement('span'); s.textContent=r.name;
+      const woerter=r.name.split(/\s+/);s.classList.toggle('einwort',woerter.length===1);
+      s.laengstesWort=Math.max(...woerter.map(w=>w.length));
+      s.position3D=new V(r.x/100-halb,og+.12,r.z/100);
+      s.ausdehnung=[(r.box.x1-r.box.x0)/100,(r.box.z1-r.box.z0)/100];
+      $('raumnamen').append(s);
+    }
+  }
+  fussboden(innen,1.06,treppenloch.x0,.89,4.96,putz,flurfarbe,true);
+  innen.kasten(treppenloch.x1,6.87,og-.032,og,.89,4.96,putz,flurfarbe);
   for (const seite of [-1,1]) {
     // Freigelegte Kante der Geschossdecke zwischen Außenwand und Gaubenflucht.
     innen.quader(0,seite*(aussen+gaube)*.5,og-.038,og-.006,44,aussen-gaube,putz,0xaaa797);
     innen.quader(0,seite*(aussen-.044),og-.072,og+.039,44.04,.142,metall,0x7d8179);
-    const {achsen,tueren} = seite===1?west:ost;
-    const v = achsen.map(x=>x-halb);
-    function quer(a,b,von,bis) {
-      innenwand(a,b,seite===1?von:-bis,seite===1?bis:-von);
-    }
-    const links = seite===1?flur:-gaube+.06, rechts=seite===1?gaube-.06:-flur;
-    for (let i=0;i<v.length-1;i++) {
-      const a=v[i], b=v[i+1], eingang=tueren[i]-halb;
-      const treppe = seite===1 && i===8;
-      if (treppe) {
-        fussboden(a,treppenloch.x0,links,rechts,putz,flurfarbe);
-        innen.kasten(treppenloch.x0,b,og-.032,og,flur,treppenloch.z0,putz,flurfarbe);
-        innen.kasten(treppenloch.x1,b,og-.032,og,treppenloch.z0,rechts,putz,flurfarbe);
-      } else {
-        fussboden(a,b,links,rechts,dielen,ton(0xfff1da,rand(.94,1.1)));
-      }
-      const d = [5,7,8,9,12].includes(i)?.177:.127;
-      if (i>0) quer(a-d/2,a+d/2,flur+trenn,gaube-.12);
-      const w = treppe?1.37:.862;
-      quer(a,eingang-w/2,flur,flur+trenn);
-      quer(eingang+w/2,b,flur,flur+trenn);
-      if (!treppe && !(i===0 || (i===1 && seite===1))) zimmertuer(eingang,seite,w);
-      else innen.quader(eingang,seite*(flur+trenn*.5),og,og+.012,w,trenn+.01,matt,0xb8a084);
-    }
-    // Kleiner Versatz der Wände am südlichen, durchgehenden Raum.
-    quer(17.92,18.08,flur,gaube-.59);
-    quer(17.92,18.41,gaube-.63,gaube-.49);
-    quer(18.26,18.41,gaube-.5,gaube-.105);
 
     // Die Schnittebene läuft durch die Fensterbänder. Die Fenster bleiben als
     // schmale Glasflächen zwischen den kräftiger markierten Wandköpfen erkennbar.
@@ -999,7 +1254,6 @@ function aufbauen(THREE, bilder) {
     const oeffnungen = (seite===-1 ? [-2.82,-.63] : [0]).map(u=>({u,w:1.68,y:og+.82,h:schnitt-og-.82,obenOffen:true,ton:rahmen}));
     aussenwand(stirn,-gaube+.225,gaube-.225,oeffnungen);
   }
-  fussboden(18.02,22,-gaube+.052,gaube-.052,dielen,0xfff7e5);
 
   // Tatsächliche Treppenöffnung mit Viertelwendelung, 18 Steigungen und Geländer.
   function treppenhaus() {
@@ -1675,6 +1929,17 @@ function aufbauen(THREE, bilder) {
     const pixel = inBewegung && software ? Math.min(dichte,.74,750/Math.max(breite,hoehe)) : dichte;
     if (pixel!==renderer.getPixelRatio()) renderer.setPixelRatio(pixel);
     renderer.render(szene,kamera);
+    const beschriftung=$('raumnamen');
+    beschriftung.hidden=!offen || dachStand<.94 || steuerung.getPolarAngle()>1.07;
+    if(!beschriftung.hidden) for(const s of beschriftung.children) {
+      const p=s.position3D.clone().project(kamera), winkel=steuerung.getAzimuthalAngle();
+      const [x,z]=s.ausdehnung, platz=Math.min(x/Math.abs(Math.cos(winkel)),z/Math.abs(Math.sin(winkel)))*navigatorKamera.zoom;
+      s.hidden=platz<36||Math.min(x,z)*navigatorKamera.zoom<25||Math.abs(p.x)>1||Math.abs(p.y)>1;
+      s.style.left=(1+p.x)*50+'%';s.style.top=(1-p.y)*50+'%';
+      const maxBreite=Math.min(180,platz*.95);
+      s.style.maxWidth=maxBreite+'px';
+      s.style.fontSize=clamp((maxBreite-8)/(s.laengstesWort*.62),9,11)+'px';
+    }
     inBild=false;
     if ((steuerung.enableDamping && bewegt && !preset) || fahrt || dachFahrt) zeichnen();
     if (document.body.classList.contains('laedt')) fertig();
@@ -1702,15 +1967,24 @@ function aufbauen(THREE, bilder) {
     if (treffer) fahreZu({...zustand(),ziel:treffer.point,preset:null,zoom:Math.min(navigatorKamera.zoom*2.05,steuerung.maxZoom)},530);
   });
   window.addEventListener('keydown',e=>{
-    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+    if (!$('editor').hidden || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
     const taste=e.key.toLowerCase();
-    const id={f:flachdach.visible?'satteldach':'flachdach',d:'dach',t:e.shiftKey?'terrasse':'oben',r:'reset','+':'plus','=':'plus','-':'minus'}[taste];
+    const id={b:'bearbeiten',f:flachdach.visible?'satteldach':'flachdach',d:'dach',t:e.shiftKey?'terrasse':'oben',r:'reset','+':'plus','=':'plus','-':'minus'}[taste];
     if (id && (!e.repeat || id==='plus' || id==='minus')) {
       e.preventDefault(); $(id).click();
     }
   });
   window.addEventListener('resize',bildEinpassen);
   canvas.addEventListener('webglcontextrestored',()=>{renderer.shadowMap.needsUpdate=true;zeichnen();});
+  baueEntwurf(planer.daten);
+  planer.verbinden(neu=>{
+    if(neu)baueEntwurf(neu);
+    if(!offen)wechselDach();
+    else {dachText(true);vorDraufsicht=null;fahreZu({preset:'schnitt'});}
+  });
+  if(planer.geteilt) {
+    aussenBlick={preset:'haus'};offen=true;preset='schnitt';dachText(true);aktualisiereDach(1);
+  }
   bildEinpassen();
 
 }
@@ -5701,6 +5975,942 @@ const eingebettet = {
 <script>
 // Direkt vom lokalen Dateisystem laden, ohne HTTP-Anfragen oder Modul-Importe.
 const $ = id => document.getElementById(id);
+// Geometrie des 2. OG. Ein gemeinsames Modell für Zeichnung, 3D und Austausch.
+// Ganzzahlige Zentimeter, X von Norden nach Süden, Z von der Mitte nach Westen.
+// Eine Wand liegt bei p und reicht von a bis b. v=1 bedeutet parallel zur Z-Achse.
+const Plan = (() => {
+  const X0=22,X1=4378,Z0=-496,Z1=496;
+  const treppe={x0:2298,x1:2894,z0:83,z1:Z1};
+  const wand=(v,p,a,b,d=14,tueren=[])=>({v,p,a,b,d,tueren});
+  const fest=[wand(1,2298,83,Z1,18),wand(1,2894,83,Z1,18),wand(0,83,2298,2894,14,[{u:2505,b:137,s:0}])];
+  const fenster=[];
+  for(const p of [-507,507]) for(let i=-5;i<=5;i++) fenster.push(wand(0,p,2200+i*4400/15-128,2200+i*4400/15+128,22));
+  for(const z of [-282,-63]) fenster.push(wand(1,11,z-84,z+84,22));
+  fenster.push(wand(1,4389,-84,84,22));
+  const farben=[['Natur','#faf6ed'],['Salbei','#c1dac6'],['Blau','#bfd9ed'],['Aprikose','#f7c7a5'],['Stroh','#f6df98'],['Flieder','#dacfed'],['Rosé','#efbdc5'],['Türkis','#a9dcd9']];
+  const begrenze=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const kopie=obj=>JSON.parse(JSON.stringify(obj));
+  const punkt=(w,u,q=w.p)=>w.v?{x:q,z:u}:{x:u,z:q};
+  const laengs=(w,p)=>w.v?p.z:p.x;
+  const quer=(w,p)=>w.v?p.x:p.z;
+  const rechteck=(w,a=w.a,b=w.b)=>w.v?{x0:w.p-w.d/2,x1:w.p+w.d/2,z0:a,z1:b}:{x0:a,x1:b,z0:w.p-w.d/2,z1:w.p+w.d/2};
+  const enthaelt=(r,x,z)=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1;
+  const format='wukania-2og-v1';
+  function original() {
+    const waende=[];
+    function reihe(s,achsen,tueren) {
+      for(let i=0;i<tueren.length;i++) {
+        const a=achsen[i],b=achsen[i+1];
+        if(s===1&&a===treppe.x0) continue;
+        if(i && !(s===1&&a===treppe.x1)) waende.push(wand(1,a,s===1?83:Z0,s===1?Z1:-83,[5,7,8,9,12].includes(i)?18:12));
+        const offen=!i||(s===1&&i===1);
+        waende.push(wand(0,s*83,a,b,14,[{u:tueren[i],b:86,s:offen?0:s}]));
+      }
+      waende.push(wand(1,4000,s===1?83:-462,s===1?462:-83,16),wand(0,s*462,4000,4034),wand(1,4034,s===1?462:Z0,s===1?Z1:-462));
+    }
+    // Unterschiedliche Achsen der beiden Zimmerreihen nach der entzerrten Zeichnung.
+    reihe(-1,[X0,572,855,1118,1712,2008,2307,2602,2897,3194,3489,3788,4000],
+      [257,716,982,1644,1857,2160,2457,2746,3043,3337,3638,3864]);
+    reihe(1,[X0,389,565,843,1115,1408,1705,2015,2298,2894,3193,3488,3790,4000],
+      [256,482,717,980,1260,1560,1863,2161,2505,3042,3342,3639,3864]);
+    waende.push(wand(1,4000,-83,83,16,[{u:0,b:144,s:0}]));
+    return {waende,raeume:[]};
+  }
+
+  // Ausgangsideen: Jede Vorlage ist eine neue, frei bearbeitbare Variante.
+  function beispiel(art) {
+    const plan=original();
+    const farbe=(x,z,name,farbe)=>plan.raeume.push({x,z,name,farbe});
+    if(art==='einzel') {
+      for(const w of plan.waende) if(!w.v) for(const t of w.tueren)t.s=Math.sign(w.p);
+      for(const [p,u] of [[330,449],[1410,1273]]) {
+        const w=plan.waende.find(w=>w.p===-83&&w.a<p&&w.b>p);
+        w.tueren.push({u,b:86,s:-1});plan.waende.push(wand(1,p,Z0,-83));
+      }
+      farbe(4175,0,'Aufenthalt',1);
+    } else if(art==='wg') {
+      // Farbige Zimmergruppen mit einer gemeinsamen Wohnküche pro Bereich.
+      plan.waende=plan.waende.filter(w=>!(w.v&&((w.a<0&&w.p===2602)||(w.a>0&&[565,1705,3193].includes(w.p)))));
+      const bereiche=[[0,1118,-1,260],[1118,2307,-1,1390],[2307,4000,-1,2500],[0,1115,1,530],[1115,2298,1,1780],[2894,4000,1,3150]];
+      const daten=berechnen(plan);
+      bereiche.forEach(([von,bis,s,kueche],i)=>{
+        const wohnung=daten.raumBei(kueche,300*s);
+        for(const r of daten.raeume) if(r.x>von&&r.x<bis&&r.z*s>0&&!r.flur&&!r.treppe) {
+          farbe(r.x,r.z,r===wohnung?`WG ${i+1} · Wohnküche`:'',i+1);
+        }
+      });
+      farbe(4175,0,'Gemeinschaft',7);
+    } else {
+      plan.waende=plan.waende.filter(w=>!w.v||w.p>=4000||(w.a<0?[1118,2307,3194]:[1115,3488]).includes(w.p));
+      for(const w of plan.waende) if(!w.v && Math.abs(w.p)===83 && ![22,855,1118,2008,2307,2897,3489,1115,1705,2894,3488].includes(w.a)) w.tueren=[];
+      for(const [x,z,name,c] of [[520,-290,'Atelier',2],[1590,-290,'Küche & Essen',4],[2630,-290,'Bewegung',3],[3530,-290,'Werkstatt',7],
+        [543,295,'Bibliothek',5],[1720,290,'Projektraum',1],[3105,290,'Büro',2],[3710,290,'Ruhe',6],[4200,0,'Treffpunkt',3]]) farbe(x,z,name,c);
+    }
+    return plan;
+  }
+
+  // Mögliche Türmitten auf der Wand: Abstand zu Wandenden, Ecken und Türen.
+  function tuerplatz(alle,w,ausnahme,breite,u) {
+    const r=Math.ceil(breite/2);
+    let frei=[[w.a+r+4,w.b-r-4]];
+    function sperre(pos,d) {
+      const neu=[];
+      for(const [a,b] of frei) {
+        if(a<=pos-d) neu.push([a,Math.min(b,pos-d)]);
+        if(b>=pos+d) neu.push([Math.max(a,pos+d),b]);
+      }
+      frei=neu;
+    }
+    for(const k of alle) if(k.v!==w.v && k.a-w.d/2<=w.p && w.p<=k.b+w.d/2) sperre(k.p,r+k.d/2+3);
+    for(const t of w.tueren) if(t!==ausnahme) sperre(t.u,r+Math.ceil(t.b/2)+10);
+    let wert=null;
+    for(const [a,b] of frei) if(a<=b) {
+      const v=begrenze(u,a,b);
+      if(wert===null||Math.abs(v-u)<Math.abs(wert-u)) wert=v;
+    }
+    return wert;
+  }
+  function pruefen(plan) {
+    const alle=[...plan.waende,...fest];
+    if(plan.waende.length>200) return 'Maximal 200 Wände pro Entwurf.';
+    for(const w of plan.waende) {
+      if(w.b-w.a<24) return 'Eine Wand muss mindestens 24 cm lang sein.';
+      const r=rechteck(w);
+      if(r.x0<X0||r.x1>X1||r.z0<Z0||r.z1>Z1) return 'Die Außenwand ist fest.';
+      if(w.v ? (r.x1>treppe.x0 && r.x0<treppe.x1 && w.b>83) : (r.z1>83 && w.a<treppe.x1 && w.b>treppe.x0)) return 'Das Treppenhaus bleibt frei.';
+      for(const k of alle) if(w!==k && w.v===k.v && Math.abs(w.p-k.p)<(w.d+k.d)/2+3 && w.a<k.b&&w.b>k.a) return 'Hier liegt bereits eine Wand.';
+      for(const t of w.tueren) if(tuerplatz(alle,w,t,t.b,t.u)!==t.u) return 'Hier ist eine Tür im Weg. Verschiebe sie zuerst.';
+    }
+    for(const w of fest) for(const t of w.tueren) if(tuerplatz(alle,w,t,t.b,t.u)!==t.u)return 'Der Treppenzugang muss frei bleiben.';
+    return '';
+  }
+
+  // Nur die erwarteten Daten aus Dateien, Browser-Speicher und geteilten Links übernehmen.
+  function lesen(d) {
+    const falsch=()=>{throw new Error('Ungültiger Grundriss. Bitte eine Wukania-Entwurfsdatei wählen.');};
+    const zahl=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max?n:falsch();
+    const text=s=>typeof s==='string'&&s.length<=60?s.trim():falsch();
+    if(!d||d.format!==format||!Array.isArray(d.waende)||d.waende.length>200||!Array.isArray(d.raeume)||d.raeume.length>500) falsch();
+    const plan={waende:d.waende.map(w=>{
+      if(!w||!Array.isArray(w.tueren)||w.tueren.length>60||![12,14,16,18].includes(w.d)) falsch();
+      const ts=w.tueren.map(t=>t?{u:zahl(t.u,Z0,X1),b:zahl(t.b,60,200),s:zahl(t.s,-1,1)}:falsch());
+      return wand(zahl(w.v,0,1),zahl(w.p,Z0,X1),zahl(w.a,Z0,X1),zahl(w.b,Z0,X1),w.d,ts);
+    }),raeume:d.raeume.map(r=>r?{x:zahl(r.x,X0,X1),z:zahl(r.z,Z0,Z1),name:text(r.name),farbe:zahl(r.farbe,0,farben.length-1)}:falsch())};
+    const fehler=pruefen(plan);
+    if(fehler) throw new Error(fehler);
+    return {plan,name:text(d.name)||'Entwurf'};
+  }
+
+  // Raumflächen aus den lichten Wandkanten ermitteln, nicht aus Bildschirm-Pixeln.
+  // Türöffnungen gelten als Raumgrenzen. Benachbarte freie Rechtecke gehören
+  // zum selben Raum, auch bei L-Formen und frei endenden Wänden.
+  function berechnen(plan) {
+    const waende=[...plan.waende,...fest], sperren=waende.map(w=>rechteck(w));
+    const achse=(lo,hi,a,b)=>[...new Set([lo,hi,...sperren.flatMap(r=>[r[a],r[b]])])].sort((a,b)=>a-b);
+    const xs=achse(X0,X1,'x0','x1'), zs=achse(Z0,Z1,'z0','z1');
+    const nx=xs.length-1,nz=zs.length-1,felder=new Int32Array(nx*nz);
+    for(const r of sperren) {
+      const l=xs.indexOf(r.x0),h=xs.indexOf(r.x1),s=zs.indexOf(r.z1);
+      for(let j=zs.indexOf(r.z0);j<s;j++) felder.fill(-1,j*nx+l,j*nx+h);
+    }
+    const raeume=[];
+    for(let i=0;i<felder.length;i++) if(!felder[i]) {
+      const nummer=raeume.length+1, liste=[i];felder[i]=nummer;
+      const add=k=>{if(felder[k]===0){felder[k]=nummer;liste.push(k);}};
+      for(let j=0;j<liste.length;j++) {
+        const k=liste[j];
+        if(k%nx>0) add(k-1);
+        if(k%nx<nx-1) add(k+1);
+        add(k-nx);add(k+nx);
+      }
+      raeume.push({teile:[],flaeche:0,farbe:0,name:'',nummer});
+    }
+    // Gleiche Zeilenspannen zusammenfassen, um pro Zimmer nur wenige Flächen zu zeichnen.
+    let letzte=new Map();
+    for(let j=0;j<nz;j++) {
+      const zeile=new Map();
+      for(let i=0;i<nx;) {
+        const id=felder[j*nx+i],a=i++;
+        while(i<nx && felder[j*nx+i]===id) i++;
+        if(id<1) continue;
+        const key=`${id}:${a}:${i}`,r=raeume[id-1];
+        let q=letzte.get(key);
+        if(!q){q={x0:xs[a],x1:xs[i],z0:zs[j]};r.teile.push(q);}
+        q.z1=zs[j+1];zeile.set(key,q);
+        r.flaeche+=(xs[i]-xs[a])*(zs[j+1]-zs[j])/10000;
+      }
+      letzte=zeile;
+    }
+    function raumBei(x,z) {
+      if(x<=X0||x>=X1||z<=Z0||z>=Z1) return null;
+      const i=xs.findIndex(a=>a>x)-1,j=zs.findIndex(a=>a>z)-1;
+      return raeume[felder[j*nx+i]-1]||null;
+    }
+    let nr=0;
+    for(const r of raeume) {
+      const wert=q=>(q.x1-q.x0)*(q.z1-q.z0);
+      const q=r.box=r.teile.reduce((a,b)=>wert(a)>wert(b)?a:b);
+      r.x=Math.round((q.x0+q.x1)/2);r.z=Math.round((q.z0+q.z1)/2);
+      r.treppe=enthaelt(treppe,r.x,r.z);
+      r.flur=q.x1-q.x0>950&&q.z1-q.z0<275&&q.z0<=0&&q.z1>=0;
+      r.standard=r.treppe?'Treppe':r.flur?'Flur':`Raum ${String(++nr).padStart(2,'0')}`;
+    }
+    for(const eintrag of plan.raeume) {
+      let r=raumBei(eintrag.x,eintrag.z);
+      // Wird genau durch einen Namen geteilt, bleibt er auf der größeren Seite.
+      if(!r) {
+        const {x,z}=eintrag;
+        r=[raumBei(x-11,z),raumBei(x+11,z),raumBei(x,z-11),raumBei(x,z+11)]
+          .filter(q=>q&&!q.treppe&&!q.eintrag).sort((a,b)=>b.flaeche-a.flaeche)[0];
+      }
+      if(r&&!r.treppe&&!r.eintrag) Object.assign(r,{name:eintrag.name,farbe:eintrag.farbe,eintrag});
+    }
+    return {waende,raeume,raumBei};
+  }
+  function marken(daten) {
+    return daten.raeume.filter(r=>r.name||r.farbe).map(({x,z,name,farbe})=>({x,z,name,farbe}));
+  }
+  // Beim Verschieben folgen angeschlossene Wandenden und die Bezeichnungen
+  // der angrenzenden Räume. Die Treppenumfassung wird nie geändert.
+  function verschieben(plan,index,p) {
+    const w=plan.waende[index],alt=w.p;
+    for(const k of plan.waende) if(k.v!==w.v&&k.p>=w.a&&k.p<=w.b&&(k.a===alt||k.b===alt)) {
+      const anschluesse=plan.waende.filter(a=>a!==w&&a.v===w.v&&a.p>=k.a&&a.p<=k.b&&(a.a===k.p||a.b===k.p)).map(a=>a.p);
+      if(k.a===alt) k.a=Math.min(p,...anschluesse);
+      else k.b=Math.max(p,...anschluesse);
+    }
+    for(const r of plan.raeume) if(laengs(w,r)>=w.a&&laengs(w,r)<=w.b) {
+      const q=quer(w,r),seite=Math.sign(q-alt);
+      if((q-p)*seite<=w.d/2) r[w.v?'x':'z']=p+seite*(w.d/2+1);
+    }
+    w.p=p;
+  }
+  return {X0,X1,Z0,Z1,fest,treppe,fenster,farben,format,original,beispiel,wand,punkt,laengs,quer,rechteck,enthaelt,
+    kopie,begrenze,pruefen,lesen,tuerplatz,berechnen,marken,verschieben};
+})();
+
+// Zeichnung in einem einheitlichen Maßstab, sowohl für den Bildschirm als auch den Druck.
+const meterText=n=>(n/100).toFixed(2).replace('.',',')+' m';
+const flaechenText=n=>n.toFixed(1).replace('.',',')+' m²';
+function planKamera(w,h,zoom=1,dx=0,dy=0) {
+  const hoch=h>w*1.08,lang=hoch?h:w,kurz=hoch?w:h;
+  const k=Math.max(.014,Math.min((lang-(lang<900?62:110))/4400,(kurz-(kurz<300?65:115))/1036))*zoom;
+  const cx=w/2+dx,cy=h/2+dy;
+  return {w,h,hoch,k,cx,cy,
+    welt:(u,v)=>hoch?{x:2200+(v-cy)/k,z:(cx-u)/k}:{x:2200+(u-cx)/k,z:(v-cy)/k},
+    bild:(x,z)=>hoch?{x:cx-z*k,y:cy+(x-2200)*k}:{x:cx+(x-2200)*k,y:cy+z*k}};
+}
+function zeichnePlan(g,kamera,daten,{raster=false,masse=true,druck='',wahl=null,hover=null,vorschau=null,anfang=null,loeschen=false}={}) {
+  const {w,h,hoch,k,cx,cy}=kamera,px=1/k;
+  const gruen='#116d59',rot='#b44a32',tinte='#283d38';
+  const punkt=Plan.punkt;
+  g.save();g.clearRect(0,0,w,h);
+  g.fillStyle=druck?'white':'#f2f4ef';g.fillRect(0,0,w,h);
+  g.textBaseline='middle';g.textAlign='center';g.lineJoin='round';g.lineCap='round';
+  g.save();g.translate(cx,cy);g.rotate(hoch?Math.PI/2:0);g.scale(k,k);g.translate(-2200,0);
+  function rect(x,z,b,t,f) {g.fillStyle=f;g.fillRect(x,z,b,t);}
+  function linie(x,z,u,v,f,d=1) {
+    g.beginPath();g.moveTo(x,z);g.lineTo(u,v);g.lineWidth=d*px;g.strokeStyle=f;g.stroke();
+  }
+  function kreis(x,z,r,farbe,rand) {
+    g.beginPath();g.arc(x,z,r*px,0,Math.PI*2);g.fillStyle=farbe;g.fill();
+    if(rand){g.lineWidth=1.7*px;g.strokeStyle=rand;g.stroke();}
+  }
+  function text(wort,x,z,groesse,f,gewicht=650,winkel=0,maxBreite=2000) {
+    g.save();g.translate(x,z);g.rotate(winkel);g.font=`${gewicht} ${groesse*px}px Manrope, sans-serif`;
+    g.fillStyle=f;g.fillText(wort,0,0,maxBreite*px);g.restore();
+  }
+  if(!druck) {
+    g.save();g.shadowColor='rgba(40,66,54,.13)';g.shadowBlur=18;g.shadowOffsetY=5;
+    rect(0,-518,4400,1036,'white');g.restore();
+  }
+  rect(0,-518,4400,1036,'#faf6ed');
+  for(const r of daten.raeume) {
+    const f=r.treppe?'#e2e7e2':r.flur&&!r.farbe?'#e8efe9':Plan.farben[r.farbe][1];
+    for(const q of r.teile) {
+      rect(q.x0,q.z0,q.x1-q.x0+.1*px,q.z1-q.z0+.1*px,f);
+      if(wahl?.r===r.nummer) rect(q.x0,q.z0,q.x1-q.x0,q.z1-q.z0,'#4b9f802e');
+      else if(hover?.r===r.nummer) rect(q.x0,q.z0,q.x1-q.x0,q.z1-q.z0,'#58846c14');
+    }
+  }
+  if(raster) {
+    const a=kamera.welt(0,0),b=kamera.welt(w,h);
+    const x0=Math.min(a.x,b.x),x1=Math.max(a.x,b.x),z0=Math.min(a.z,b.z),z1=Math.max(a.z,b.z);
+    const teil=k<.18?100:k<.34?50:10;
+    for(const abstand of teil===100?[100]:[100,teil]) {
+      const grob=abstand===100;
+      g.beginPath();
+      for(let x=Math.ceil(x0/abstand)*abstand;x<=x1;x+=abstand) {g.moveTo(x,z0);g.lineTo(x,z1);}
+      for(let z=Math.ceil(z0/abstand)*abstand;z<=z1;z+=abstand) {g.moveTo(x0,z);g.lineTo(x1,z);}
+      g.strokeStyle=grob?'#425f5418':'#425f5410';g.lineWidth=(grob?.85:.6)*px;g.stroke();
+    }
+  }
+  // Der Treppenlauf bleibt in jeder Variante an derselben Stelle.
+  const st='#778a82';
+  rect(2611,334,168,160,'#d2dcd5');rect(2756,89,122,246,'#d2dcd5');
+  rect(2611,332,105,42,'#e2e7e2');
+  for(let i=0;i<=9;i++) linie(2756,90+i*27,2878,90+i*27,st,.85);
+  for(let i=0;i<=6;i++) {
+    const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);
+    linie(2715+41*c,333+41*s,2715+163*c,333+163*s,st,.85);
+  }
+  for(let i=0;i<3;i++) linie(2611+i*35,374,2611+i*35,496,st,.85);
+  linie(2756,90,2756,333,st);linie(2611,374,2715,374,st);
+  linie(2816,265,2816,123,tinte,1.3);linie(2816,123,2798,157,tinte,1.3);linie(2816,123,2834,157,tinte,1.3);
+
+  function bauteil(wall,a,b,farbe,breite=wall.d) {
+    const p=punkt(wall,a),q=punkt(wall,b);
+    g.lineCap='butt';linie(p.x,p.z,q.x,q.z,farbe,Math.max(1.45,breite*k));g.lineCap='round';
+  }
+  const tuerDetails=[];
+  daten.waende.forEach((wall,i)=>{
+    const aktiv=wahl?.w===i&&wahl.t===undefined, ueber=hover?.w===i&&hover.t===undefined;
+    const farbe=ueber&&loeschen?rot:aktiv||ueber?gruen:tinte;
+    if(aktiv||ueber) bauteil(wall,wall.a,wall.b,farbe+'30',wall.d+10*px);
+    let pos=wall.a;
+    for(const t of [...wall.tueren].sort((a,b)=>a.u-b.u)) {
+      bauteil(wall,pos,t.u-t.b/2,farbe);
+      const j=wall.tueren.indexOf(t);
+      const an=wahl?.w===i&&wahl.t===j, um=hover?.w===i&&hover.t===j;
+      tuerDetails.push([wall,t,um&&loeschen?rot:an||um?gruen:'#986748',an||um]);
+      pos=t.u+t.b/2;
+    }
+    bauteil(wall,pos,wall.b,farbe);
+  });
+  for(const [wall,t,c,an] of tuerDetails) {
+    const {x,z}=punkt(wall,t.u-t.b/2), s=wall.v?-t.s:t.s;
+    g.save();g.translate(x,z);if(wall.v)g.rotate(Math.PI/2);
+    if(an)rect(0,-12*px,t.b,24*px,c+'29');
+    if(!s){g.setLineDash([3*px,2*px]);linie(0,0,t.b,0,c,an?2:1);}
+    else {
+      g.beginPath();g.arc(0,0,t.b,0,s*Math.PI/2,s<0);g.strokeStyle=c;g.lineWidth=(an?1.65:.85)*px;g.stroke();
+      linie(0,0,0,s*t.b,c,Math.max(an?3:1.6,4*k));
+    }
+    g.setLineDash([]);
+    for(const u of [0,t.b]) linie(u,-wall.d*.65,u,wall.d*.65,c,1.8);
+    if(an) kreis(t.b/2,0,4,'white',c);
+    g.restore();
+  }
+  // Feste Außenwände und verglaste Öffnungen.
+  rect(0,-518,4400,22,tinte);rect(0,496,4400,22,tinte);
+  rect(0,-496,22,992,tinte);rect(4378,-496,22,992,tinte);
+  for(const f of Plan.fenster) {
+    bauteil(f,f.a,f.b,'#b0ced4',14);bauteil(f,f.a,f.b,'#fcffff',6);
+    if(!f.v) for(const l of [.26,.74]) {
+      const x=f.a+(f.b-f.a)*l;linie(x,f.p-9,x,f.p+9,'#52737a',1);
+    }
+  }
+  for(const r of daten.raeume) {
+    const q=r.box, x=r.treppe?2455:r.x, z=r.treppe?281:r.z;
+    const dx=r.treppe?266:q.x1-q.x0, dz=q.z1-q.z0;
+    const bw=(hoch?dz:dx)*k-7, bh=(hoch?dx:dz)*k;
+    if(bw<16||bh<11) continue;
+    const f=Math.min(15,Math.max(8,Math.min(bw/4.65,bh*.255)));
+    const winkel=hoch?-Math.PI/2:0;
+    const name=r.name||r.standard;
+    const max=Math.max(3,Math.floor(bw/(f*.43)));
+    let zeilen=[name];
+    if(r.name && r.name.length>max && bh>=4.06*f) {
+      const mitte=Math.min(Math.ceil(name.length/2),max);
+      const leer=name.lastIndexOf(' ',mitte+2),schnitt=leer>mitte*.6&&leer<=max?leer:mitte;
+      zeilen=[name.slice(0,schnitt).trim(),name.slice(schnitt).trim()];
+    }
+    const zeige=masse&&bw>33&&bh>f*2.7&&!r.treppe;
+    const abstand=(zeilen.length===2?1.21:1.4)*f*px;
+    const start=-(zeilen.length-1+Number(zeige))*abstand/2;
+    zeilen.forEach((satz,i)=>{
+      const p=start+i*abstand;
+      const label=satz.length>max?(r.name?satz.slice(0,max-1)+'…':satz.slice(-2)):satz;
+      text(label,x+(hoch?p:0),z+(hoch?0:p),f,wahl?.r===r.nummer?gruen:'#344a42',760,winkel,bw);
+    });
+    const pos=start+zeilen.length*abstand;
+    if(zeige) text(flaechenText(r.flaeche),x+(hoch?pos:0),z+(hoch?0:pos),Math.min(f*.91,bw/4.7),'#60716a',580,winkel,bw);
+  }
+  if(masse) {
+    const farbe='#596f66',strich='#789486';
+    const klein=(hoch?w:h)<320;
+    function mass(a,b,z,wort,gesamt=false) {
+      linie(a,z,b,z,strich,.8);
+      for(const l of [a,b]) linie(l-3*px,z+3*px,l+3*px,z-3*px,farbe,1);
+      if((b-a)*k>23) text(wort,(a+b)/2,z-9*px,gesamt?12:Math.min(11,(b-a)*k*.32),farbe,gesamt?740:610);
+    }
+    for(const s of [-1,1]) {
+      const kanten=[0,...daten.waende.filter(w=>w.v&&(s<0?w.a===Plan.Z0:w.b===Plan.Z1)).map(w=>w.p),4400].sort((a,b)=>a-b);
+      const z=s*518+(s<0?-10:25)*px;
+      for(let i=1;i<kanten.length;i++) mass(kanten[i-1],kanten[i],z,meterText(kanten[i]-kanten[i-1]).slice(0,-2));
+    }
+    if(!klein) mass(0,4400,-518-35*px,'44,00 m',true);
+    g.save();g.translate(4400,0);g.rotate(hoch?-Math.PI/2:Math.PI/2);mass(-518,518,(hoch?22:-10)*px,'10,36 m',true);g.restore();
+  }
+  if(wahl?.w!==undefined&&wahl.t===undefined) {
+    const wall=daten.waende[wahl.w];
+    if(wall) for(const u of [wall.a,wall.b]) {
+      const p=punkt(wall,u);kreis(p.x,p.z,5.6,'white',gruen);kreis(p.x,p.z,2,gruen);
+    }
+  }
+  if(anfang) kreis(anfang.x,anfang.z,5,'white',gruen);
+  if(vorschau) {
+    const {a,b,fehler}=vorschau,c=fehler?rot:gruen;
+    g.setLineDash([6*px,4*px]);linie(a.x,a.z,b.x,b.z,c,3.5);g.setLineDash([]);
+    for(const p of [a,b]) kreis(p.x,p.z,5,'white',c);
+  }
+  g.restore();
+  if(druck) {
+    g.textAlign='left';g.fillStyle=tinte;g.font='770 22px Manrope, sans-serif';g.fillText(druck,48,35,w-460);
+    g.textAlign='right';g.font='650 15px Manrope, sans-serif';g.fillText('Wukania Projektehof · 2. Obergeschoss',w-48,35);
+    g.textAlign='left';g.font='600 13px Manrope, sans-serif';g.fillText('← Norden      ·      Maße in Metern, Flächen ca. in m²',48,h-33);
+    g.textAlign='right';g.fillText('5 m',w-48,h-33);g.fillRect(w-96-500*k,h-34,500*k,2);
+  }
+  g.restore();
+}
+
+// Entwürfe bleiben lokal. Ein Link enthält nur den gerade ausgewählten Stand im
+// URL-Fragment, keine Browser-ID und keinen Verweis auf fremden Gerätespeicher.
+function planArchiv() {
+  const prefix='wukania:2og:v1:',aktivKey=prefix+'aktiv',liste=new Map();
+  let aktiv='';
+  function ausgabe(name,plan) {return JSON.stringify({format:Plan.format,name,...plan});}
+  try {
+    aktiv=localStorage.getItem(aktivKey)||'';
+    for(let i=0;i<localStorage.length;i++) {
+      const key=localStorage.key(i);
+      if(!key?.startsWith(prefix)||key===aktivKey) continue;
+      try {liste.set(key.slice(prefix.length),Plan.lesen(JSON.parse(localStorage.getItem(key))));}
+      catch { /* Eine beschädigte Datei soll andere Entwürfe nicht blockieren. */ }
+    }
+  } catch { /* Speicher kann z. B. für lokale Dateien gesperrt sein. */ }
+  function merken(id) {
+    try {localStorage.setItem(aktivKey,id);return true;} catch {return false;}
+  }
+  function sichern(id,name,plan) {
+    liste.set(id,{name,plan});
+    try {localStorage.setItem(prefix+id,ausgabe(name,plan));return merken(id);}
+    catch {return false;}
+  }
+  function entfernen(id) {
+    try {localStorage.removeItem(prefix+id);} catch { /* Nur im Arbeitsspeicher. */ }
+    liste.delete(id);
+  }
+  function download(datei,blob) {
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=datei;
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  function dateiname(name) {return 'Wukania-'+name.replace(/[^a-z0-9äöüß_-]+/gi,'-').slice(0,60);}
+  function json(name,plan) {
+    download(dateiname(name)+'.json',new Blob([ausgabe(name,plan)],{type:'application/json'}));
+  }
+  async function png(name,daten) {
+    const c=document.createElement('canvas');c.width=4000;c.height=1600;
+    const g=c.getContext('2d');g.scale(2.5,2.5);
+    zeichnePlan(g,planKamera(1600,640),daten,{masse:true,druck:name});
+    const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));
+    if(!blob) throw new Error('Bild konnte nicht erstellt werden.');
+    download(dateiname(name)+'.png',blob);
+  }
+  async function link(name,plan) {
+    const roh=new TextEncoder().encode(ausgabe(name,plan));
+    let bytes=roh,version='j';
+    if(typeof CompressionStream==='function') {
+      const stream=new Blob([roh]).stream().pipeThrough(new CompressionStream('deflate'));
+      bytes=new Uint8Array(await new Response(stream).arrayBuffer());version='z';
+    }
+    let bin='';for(const b of bytes) bin+=String.fromCharCode(b);
+    return 'https://pumckl.github.io/wukania-3d-pages/#entwurf='+version+btoa(bin).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  }
+  async function ausLink(hash) {
+    if(!hash.startsWith('#entwurf=')) return null;
+    const code=hash.slice(9),typ=code[0];
+    if(!['z','j'].includes(typ)||code.length>350000) throw new Error('Ungültiger Link.');
+    const bin=atob(code.slice(1).replaceAll('-','+').replaceAll('_','/'));
+    let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+    if(typ==='z') {
+      const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+      const teile=[];let laenge=0;
+      while(true) {
+        const {value,done}=await reader.read();if(done) break;
+        laenge+=value.length;
+        if(laenge>262144){await reader.cancel();throw new Error('Entwurf zu groß.');}
+        teile.push(value);
+      }
+      bytes=new Uint8Array(await new Blob(teile).arrayBuffer());
+    }
+    return Plan.lesen(JSON.parse(new TextDecoder().decode(bytes)));
+  }
+  return {liste,aktiv,merken,sichern,entfernen,json,png,link,ausLink};
+}
+
+// Der Editor arbeitet auch ohne Server und ohne WebGL. Ein abgeschlossener
+// Bearbeitungsschritt ist genau ein Eintrag in der Rückgängig-Historie.
+function erstelleEditor() {
+  const el=$('editor'), canvas=$('planbild'), g=canvas.getContext('2d');
+  const archiv=planArchiv(), vorher=[],nachher=[];
+  const {kopie,begrenze,laengs,quer,punkt}=Plan;
+  let plan=Plan.original(),daten=Plan.berechnen(plan),id='',name='Originalgrundriss',geteilt=false,lokal=true;
+  let werkzeug='wahl',wahl=null,hover=null,anfang=null,vorschau=null,griff=null;
+  let raster=true,masse=true,zoom=1,dx=0,dy=0,kam=null,raf=0,timer,veraendert=false;
+  let zeige3D=null;
+  const tipps={
+    wahl:'Wand oder Tür zum Verschieben ziehen. Raum anklicken, um Name und Farbe zu ändern.',
+    wand:'Waagerecht oder senkrecht ziehen – oder zuerst den Anfang und dann das Ende antippen.',
+    tuer:'Eine Innenwand antippen, um eine Tür einzusetzen. Bestehende Türen kannst du entlang der Wand ziehen.',
+    raum:'Einen Raum auswählen, um ihm einen Namen und eine Farbe zu geben.',
+    weg:'Wand oder Tür zum Entfernen antippen. Verbundene Räume werden automatisch neu berechnet.',
+    hand:'Ziehen, um den Plan zu verschieben. Mit dem Mausrad oder zwei Fingern zoomen.'
+  };
+  const hauptseite=document.querySelector('main');
+  const schritt=()=>raster?10:1;
+  const runden=n=>Math.round(n/schritt())*schritt();
+  const formatNr=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  const kurz=txt=>txt.trim().slice(0,50);
+  function meldung(text,fehler=false) {
+    const feld=$('plan-meldung');clearTimeout(timer);
+    feld.textContent=text;feld.hidden=false;feld.classList.toggle('fehler',fehler);
+    timer=setTimeout(()=>{feld.hidden=true;},fehler?4200:2600);
+  }
+  function feldinfo(wort='',fehler=false) {
+    const box=$('p-feldinfo');box.hidden=!wort;box.textContent=wort;box.classList.toggle('fehler',fehler);
+  }
+  function kopf() {
+    $('p-name').textContent=name;$('p-name').title=name;
+    $('p-status').textContent='2. OG · '+(geteilt?'Geteilter Stand':!id?'Vorlage':lokal?'Lokal gespeichert':'Nur in dieser Sitzung');
+    $('p-undo').disabled=!vorher.length;$('p-redo').disabled=!nachher.length;
+    if(!lokal&&!el.hidden) meldung('Speichern im Browser nicht möglich. Bitte den Entwurf als JSON sichern.',true);
+  }
+  function neuerName() {
+    const belegt=new Set([...archiv.liste.values()].map(a=>a.name));
+    let i=1;while(belegt.has('Entwurf '+i))i++;
+    return 'Entwurf '+i;
+  }
+  function verlassLink() {
+    if(location.hash.startsWith('#entwurf=')) {
+      try {history.replaceState(null,'',location.href.split('#')[0]);} catch { /* Lokale Datei */ }
+    }
+    geteilt=false;
+  }
+  function sichern() {
+    if(!id) {
+      name=geteilt?kurz(name.slice(0,42)+' – Kopie'):neuerName();
+      id=formatNr();verlassLink();
+    }
+    lokal=archiv.sichern(id,name,plan);kopf();
+  }
+  function wechseln(neu,titel,schluessel='',link=false) {
+    plan=neu;daten=Plan.berechnen(plan);id=schluessel;name=titel;geteilt=link;lokal=true;
+    if(!link){verlassLink();archiv.merken(id);}
+    vorher.length=nachher.length=0;veraendert=true;
+    kopf();modus('wahl');einpassen();
+  }
+  function einsetzen(neu,auswahl=null,zusammen=false) {
+    const problem=Plan.pruefen(neu);
+    if(problem){meldung(problem,true);inspektor();malen();return false;}
+    if(!zusammen){vorher.push(plan);if(vorher.length>100) vorher.shift();}
+    nachher.length=0;plan=neu;daten=Plan.berechnen(plan);
+    plan.raeume=Plan.marken(daten);
+    wahl=auswahl;hover=null;veraendert=true;sichern();inspektor();malen();return true;
+  }
+  function zurueck(quelle,ziel) {
+    if(!quelle.length) return;
+    ziel.push(plan);plan=quelle.pop();daten=Plan.berechnen(plan);
+    veraendert=true;sichern();modus('wahl');
+  }
+  function abbrechen() {
+    griff=vorschau=anfang=hover=null;feldinfo();
+  }
+  function modus(werk,auswahl=null) {
+    abbrechen();werkzeug=werk;wahl=auswahl;
+    for(const b of el.querySelectorAll('[data-werkzeug]')) b.setAttribute('aria-pressed',String(b.dataset.werkzeug===werk));
+    canvas.style.cursor=werk==='hand'?'grab':werk==='wahl'?'default':'crosshair';
+    inspektor();malen();
+  }
+  function inspektor() {
+    const w=plan.waende[wahl?.w],t=w?.tueren[wahl?.t],r=daten.raeume[(wahl?.r||0)-1];
+    $('p-bauteil').hidden=!w;$('p-raum').hidden=!r;$('p-tip').hidden=!!(w||r);$('p-abwahl').hidden=!(w||r);
+    $('p-anweisung').textContent=tipps[werkzeug];
+    if(w) {
+      $('p-art').textContent=t?(t.s?'Tür':'Durchgang'):'Innenwand';
+      $('p-laenge-feld').hidden=!!t;$('p-breite-feld').hidden=!t;
+      $('p-laenge').value=((w.b-w.a)/100).toFixed(2);
+      $('p-umkehren').hidden=!t||!t.s;$('p-durchgang').hidden=!t;
+      if(t){$('p-breite').value=t.b;$('p-durchgang').textContent=t.s?'Durchgang':'Tür einsetzen';}
+      const vertikal=(t?!!w.v:!w.v)!==!!kam?.hoch;
+      $('p-vor').textContent=vertikal?'↑':'←';$('p-nach').textContent=vertikal?'↓':'→';
+      $('p-vor').setAttribute('aria-label',vertikal?'Nach oben':'Nach links');
+      $('p-nach').setAttribute('aria-label',vertikal?'Nach unten':'Nach rechts');
+      $('p-schritt').textContent=schritt()+' cm';
+    }
+    if(r) {
+      if(document.activeElement!==$('p-raumname')) $('p-raumname').value=r.name;
+      $('p-raumname').placeholder=r.standard;
+      $('p-flaeche').textContent='≈ '+flaechenText(r.flaeche);
+      [...$('p-farben').children].forEach((knopf,i)=>knopf.setAttribute('aria-pressed',String(r.farbe===i)));
+    }
+  }
+  function raumBearbeiten(eigenschaften,zusammen=false) {
+    const r=daten.raeume[(wahl?.r||0)-1];if(!r||r.treppe) return;
+    const neu=kopie(plan);
+    neu.raeume=neu.raeume.filter(m=>daten.raumBei(m.x,m.z)!==r);
+    neu.raeume.push({x:r.x,z:r.z,farbe:r.farbe,name:r.name,...eigenschaften});
+    einsetzen(neu,wahl,zusammen);
+  }
+  let tippt=false;
+  $('p-raumname').oninput=e=>{raumBearbeiten({name:e.target.value.trim()},tippt);tippt=true;};
+  $('p-raumname').onblur=()=>{tippt=false;};
+  Plan.farben.forEach(([titel,farbe],i)=>{
+    const b=document.createElement('button');b.title=titel;b.setAttribute('aria-label',titel);
+    b.style.setProperty('--farbe',farbe);b.onclick=()=>raumBearbeiten({farbe:i});$('p-farben').append(b);
+  });
+  function loeschen(auswahl) {
+    if(auswahl?.w===undefined||!plan.waende[auswahl.w])return;
+    const neu=kopie(plan);
+    if(auswahl.t===undefined) neu.waende.splice(auswahl.w,1);
+    else neu.waende[auswahl.w].tueren.splice(auswahl.t,1);
+    einsetzen(neu);
+  }
+  function aendereTuer(fn) {
+    const neu=kopie(plan),w=neu.waende[wahl?.w],t=w?.tueren[wahl?.t];if(!t)return;
+    fn(t,w);einsetzen(neu,wahl);
+  }
+  function schieben(vorzeichen) {
+    const neu=kopie(plan),w=neu.waende[wahl?.w],t=w?.tueren[wahl?.t];if(!w)return;
+    const dz=t?w.v:!w.v;
+    const delta=schritt()*vorzeichen*(kam.hoch&&dz?-1:1);
+    if(t) t.u+=delta; else Plan.verschieben(neu,wahl.w,w.p+delta);
+    einsetzen(neu,wahl);
+  }
+  $('p-vor').onclick=()=>schieben(-1);$('p-nach').onclick=()=>schieben(1);
+  $('p-loeschen').onclick=()=>loeschen(wahl);
+  $('p-umkehren').onclick=()=>aendereTuer(t=>t.s=-t.s);
+  $('p-durchgang').onclick=()=>aendereTuer((t,w)=>t.s=t.s?0:(w.p<0?-1:1));
+  $('p-breite').onchange=e=>{
+    if(!e.target.validity.valid||!e.target.value){meldung('Türbreite: 60 bis 200 cm.',true);inspektor();return;}
+    aendereTuer(t=>t.b=Number(e.target.value));
+  };
+  $('p-laenge').onchange=e=>{
+    const neu=kopie(plan),w=neu.waende[wahl?.w];if(!w)return;
+    w.b=w.a+Math.round(100*Number(e.target.value));einsetzen(neu,wahl);
+  };
+  $('p-undo').onclick=()=>zurueck(vorher,nachher);$('p-redo').onclick=()=>zurueck(nachher,vorher);
+  $('p-abwahl').onclick=()=>modus('wahl');
+  for(const b of el.querySelectorAll('[data-werkzeug]')) b.onclick=()=>modus(b.dataset.werkzeug);
+  $('p-raster').onclick=()=>{raster=!raster;$('p-raster').setAttribute('aria-pressed',String(raster));inspektor();malen();};
+  $('p-masse').onclick=()=>{masse=!masse;$('p-masse').setAttribute('aria-pressed',String(masse));malen();};
+  $('p-vorlage').onclick=planZeigen;
+  $('p-hilfe-vorlage').onclick=planZeigen;
+  $('p-hilfe').onclick=()=>$('p-anleitung').showModal();
+
+  // Zoom und Pan in Bildschirmkoordinaten. Im Hochformat zeigt Norden nach oben.
+  function kamera() {
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    kam=planKamera(w,h,zoom,dx,dy);
+    const maxX=(kam.hoch?518:2200)*kam.k, maxY=(kam.hoch?2200:518)*kam.k;
+    dx=begrenze(dx,-maxX,maxX);dy=begrenze(dy,-maxY,maxY);
+    kam=planKamera(w,h,zoom,dx,dy);
+    canvas.parentElement.classList.toggle('hoch',kam.hoch);
+    $('p-minus').disabled=zoom<=.7;$('p-plus').disabled=zoom>=12;
+  }
+  function einpassen() {
+    if(el.hidden) return;
+    zoom=1;dx=dy=0;kamera();inspektor();malen();
+  }
+  function malen() {
+    if(el.hidden||raf) return;
+    raf=requestAnimationFrame(()=>{
+      raf=0;if(el.hidden||!kam)return;
+      const ratio=Math.min(devicePixelRatio||1,2.5);
+      const w=Math.round(kam.w*ratio),h=Math.round(kam.h*ratio);
+      if(canvas.width!==w||canvas.height!==h) {canvas.width=w;canvas.height=h;}
+      g.setTransform(ratio,0,0,ratio,0,0);
+      zeichnePlan(g,kam,vorschau?.daten||daten,{raster,masse,wahl,hover,anfang,vorschau:vorschau?.linie,loeschen:werkzeug==='weg'});
+    });
+  }
+  function skalieren(faktor,von={x:kam.w/2,y:kam.h/2},nach=von) {
+    const alt=zoom;zoom=begrenze(zoom*faktor,.7,12);
+    dx=nach.x-kam.w/2-(von.x-kam.cx)*zoom/alt;
+    dy=nach.y-kam.h/2-(von.y-kam.cy)*zoom/alt;
+    kamera();malen();
+  }
+  $('p-fit').onclick=einpassen;$('p-minus').onclick=()=>skalieren(1/1.34);$('p-plus').onclick=()=>skalieren(1.34);
+  new ResizeObserver(()=>{if(!el.hidden) {kamera();inspektor();malen();}}).observe(canvas);
+  function lokalpunkt(e) {const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();if(griff)return;
+    skalieren(Math.exp(-begrenze(e.deltaY*(e.deltaMode?18:1),-190,190)*.002),lokalpunkt(e));
+  },{passive:false});
+  canvas.oncontextmenu=e=>e.preventDefault();
+
+  // Nahe einer Wand hat der bauliche Anschluss Vorrang vor dem 10-cm-Raster.
+  function fangen(p,auslassen=-1) {
+    const xs=[Plan.X0,Plan.X1],zs=[Plan.Z0,Plan.Z1],tol=Math.min(32,9/kam.k);
+    daten.waende.forEach((w,i)=>{
+      if(i===auslassen || laengs(w,p)<w.a-tol || laengs(w,p)>w.b+tol) return;
+      (w.v?xs:zs).push(w.p);
+      if(Math.abs(quer(w,p)-w.p)<tol) (w.v?zs:xs).push(w.a,w.b);
+    });
+    function wert(n,werte) {
+      const naechste=werte.reduce((a,b)=>Math.abs(a-n)<Math.abs(b-n)?a:b);
+      return Math.abs(naechste-n)<=tol?naechste:begrenze(runden(n),werte[0],werte[1]);
+    }
+    return {x:wert(p.x,xs),z:wert(p.z,zs)};
+  }
+  function treffer(p,touch=false) {
+    const tol=Math.min(45,(touch?13:7)/kam.k);
+    const ziel=plan.waende[wahl?.w];
+    if(werkzeug==='wahl'&&ziel&&wahl.t===undefined) {
+      for(const ende of ['a','b']) {
+        const q=punkt(ziel,ziel[ende]);
+        if(Math.hypot(p.x-q.x,p.z-q.z)<Math.max(10,touch?16:10)/kam.k) return {w:wahl.w,ende};
+      }
+    }
+    let getroffen=null,distanz=Infinity;
+    if(werkzeug!=='raum') daten.waende.forEach((w,i)=>{
+      const u=laengs(w,p), q=quer(w,p)-w.p, d=Math.hypot(u-begrenze(u,w.a,w.b),q);
+      const fest=i>=plan.waende.length;
+      if(d<=w.d/2+tol&&d<distanz) {getroffen=fest?{fest:true}:{w:i};distanz=d;}
+      if(fest) return;
+      w.tueren.forEach((t,j)=>{
+        const inTuer=Math.abs(t.u-u)<t.b/2+2&&Math.abs(q)<w.d/2+tol;
+        const blatt=t.s&&q*t.s>0&&Math.abs(q)<t.b&&Math.abs(u-t.u+t.b/2)<tol+3;
+        if(inTuer||blatt){getroffen={w:i,t:j};distanz=-1;}
+      });
+    });
+    if(getroffen)return getroffen;
+    const r=daten.raumBei(p.x,p.z);
+    if(r) return r.treppe?{fest:true}:{r:r.nummer};
+    if(p.x>=0&&p.x<=4400&&Math.abs(p.z)<=518)return {fest:true};
+    return null;
+  }
+  function tuerSetzen(i,p) {
+    const neu=kopie(plan),w=neu.waende[i];
+    const u=Plan.tuerplatz(daten.waende,w,null,86,runden(laengs(w,p)));
+    if(u===null) {meldung('Auf diesem Wandstück ist kein Platz für eine Tür.',true);return;}
+    w.tueren.push({u,b:86,s:w.p<0?-1:1});
+    modus('wahl');einsetzen(neu,{w:i,t:w.tueren.length-1});
+  }
+  function vorschlagen(p) {
+    const neu=kopie(plan);
+    let auswahl=wahl,linie=null,titel='',problem='';
+    if(griff.art==='zeichnen') {
+      const a=anfang,b=fangen(p),v=Math.abs(b.z-a.z)>Math.abs(b.x-a.x)?1:0;
+      if(v)b.x=a.x;else b.z=a.z;
+      const von=v?a.z:a.x,bis=v?b.z:b.x;
+      const w=Plan.wand(v,v?a.x:a.z,Math.min(von,bis),Math.max(von,bis));
+      neu.waende.push(w);linie={a,b};auswahl={w:neu.waende.length-1};titel=meterText(w.b-w.a);
+    } else {
+      const w=neu.waende[wahl.w],t=w.tueren[wahl.t];
+      if(t) {
+        const soll=runden(laengs(w,p)-griff.offset);
+        const u=Plan.tuerplatz([...neu.waende,...Plan.fest],w,t,t.b,soll);
+        if(u!==null)t.u=u;
+        titel='Abstand zum Wandanfang: '+meterText(t.u-t.b/2-w.a);
+      } else {
+        if(griff.ende) w[griff.ende]=laengs(w,fangen(p,wahl.w));
+        else Plan.verschieben(neu,wahl.w,runden(quer(w,p)-griff.offset));
+        titel='Wand · '+meterText(w.b-w.a);
+        if(!griff.ende) titel+='   /   Versatz '+meterText(Math.abs(w.p-plan.waende[wahl.w].p));
+        linie={a:punkt(w,w.a),b:punkt(w,w.b)};
+      }
+    }
+    problem=Plan.pruefen(neu);
+    if(linie) linie.fehler=!!problem;
+    vorschau={neu,auswahl,problem,linie,daten:problem?null:Plan.berechnen(neu)};
+    feldinfo(problem||titel,!!problem);malen();
+  }
+
+  const finger=new Map();
+  function zweiFinger() {
+    const [a,b]=finger.values();
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+  }
+  canvas.onpointerdown=e=>{
+    e.preventDefault();
+    if(document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
+    const start=lokalpunkt(e),p=kam.welt(start.x,start.y),obj=treffer(p,e.pointerType!=='mouse');
+    canvas.setPointerCapture(e.pointerId);finger.set(e.pointerId,start);
+    if(finger.size>1){abbrechen();griff={art:'zoom',beide:zweiFinger()};malen();return;}
+    const pan=e.button!==0||werkzeug==='hand'||(!obj&&werkzeug!=='wand');
+    hover=null;
+    griff={id:e.pointerId,art:'klick',start,obj,gezogen:false,p};
+    if(pan){Object.assign(griff,{art:'pan',dx,dy});canvas.style.cursor='grabbing';}
+    else if(werkzeug==='wand') {
+      griff.art='zeichnen';griff.zweiter=!!anfang;
+      if(!anfang) anfang=fangen(p);
+    } else if(obj?.w!==undefined&&(werkzeug==='wahl'||(werkzeug==='tuer'&&obj.t!==undefined))) {
+      const w=plan.waende[obj.w],t=w.tueren[obj.t];
+      wahl={w:obj.w,t:obj.t};
+      Object.assign(griff,{art:'ziehen',ende:obj.ende,offset:t?laengs(w,p)-t.u:quer(w,p)-w.p});
+      inspektor();
+    }
+    malen();
+  };
+  canvas.onpointermove=e=>{
+    const pos=lokalpunkt(e),p=kam.welt(pos.x,pos.y);
+    if(finger.has(e.pointerId))finger.set(e.pointerId,pos);
+    if(!griff) {
+      if(anfang) {
+        griff={art:'zeichnen'};vorschlagen(p);griff=null;
+      } else if(e.pointerType==='mouse') {
+        hover=werkzeug==='wand'||werkzeug==='hand'?null:treffer(p);
+        const w=plan.waende[hover?.w];
+        let cursor=werkzeug==='hand'?'grab':werkzeug==='wand'?'crosshair':hover?.fest?'not-allowed':hover?'pointer':'grab';
+        if(w&&werkzeug==='wahl') {
+          const querbewegung=hover.ende||hover.t!==undefined;
+          const waagerecht=querbewegung?!w.v:!!w.v;
+          cursor=waagerecht!==kam.hoch?'ew-resize':'ns-resize';
+        }
+        canvas.style.cursor=cursor;malen();
+      }
+      return;
+    }
+    if(griff.art==='zoom') {
+      if(finger.size===2){const neu=zweiFinger();skalieren(neu.d/griff.beide.d,griff.beide,neu);griff.beide=neu;}
+      return;
+    }
+    if(griff.id!==e.pointerId)return;
+    const x=pos.x-griff.start.x,y=pos.y-griff.start.y;
+    if(Math.hypot(x,y)>(e.pointerType==='touch'?6:3))griff.gezogen=true;
+    if(!griff.gezogen)return;
+    if(griff.art==='pan') {dx=griff.dx+x;dy=griff.dy+y;kamera();malen();}
+    if(griff.art==='ziehen'||griff.art==='zeichnen')vorschlagen(p);
+  };
+  canvas.onpointerup=e=>{
+    finger.delete(e.pointerId);if(!griff)return;
+    if(griff.art==='zoom'){if(!finger.size)griff=null;return;}
+    if(griff.id!==e.pointerId)return;
+    const {art,obj,gezogen,zweiter}=griff,pos=lokalpunkt(e),p=kam.welt(pos.x,pos.y);
+    if(art==='zeichnen'&&!gezogen&&!zweiter) {
+      griff=null;feldinfo('Jetzt den Endpunkt antippen · Esc zum Abbrechen');malen();return;
+    }
+    if(art==='zeichnen'||(art==='ziehen'&&gezogen)) {
+      vorschlagen(p);
+      const {neu,auswahl,problem}=vorschau;abbrechen();
+      if(problem) meldung(problem,true);
+      else {modus('wahl');einsetzen(neu,auswahl);}
+    } else if(art==='klick'&&!gezogen) {
+      if(obj?.fest) meldung('Außenwände, Fenster und Treppenhaus sind fest.');
+      else if(werkzeug==='weg') {if(obj?.w!==undefined)loeschen(obj);else meldung('Wähle eine Innenwand oder eine Tür.');}
+      else if(werkzeug==='tuer') {if(obj?.w!==undefined)tuerSetzen(obj.w,p);else meldung('Tippe auf eine Innenwand.');}
+      else if(obj?.r) modus('wahl',{r:obj.r});
+    } else if(art==='pan') {
+      canvas.style.cursor=werkzeug==='hand'?'grab':'default';
+      if(!gezogen&&werkzeug==='wahl') {wahl=null;inspektor();}
+    }
+    griff=vorschau=hover=null;malen();
+  };
+  canvas.onpointercancel=e=>{finger.delete(e.pointerId);abbrechen();malen();};
+  canvas.onpointerleave=()=>{if(!griff){hover=null;malen();}};
+
+  // Vorlagen, lokale Varianten, Dateiimport und geteilte Momentaufnahmen.
+  function archivZeigen() {
+    const box=$('p-liste');box.replaceChildren();
+    function zeile(key,titel,quelle) {
+      const row=document.createElement('div'),knopf=document.createElement('button');row.className='p-eintrag';
+      knopf.textContent=titel;knopf.setAttribute('aria-current',String(key===id&&!geteilt));
+      knopf.onclick=()=>{wechseln(quelle,titel,key);$('p-archiv').close();};row.append(knopf);
+      if(key) {
+        const entfernen=document.createElement('button');entfernen.className='p-gefahr';entfernen.textContent='×';
+        entfernen.setAttribute('aria-label',titel+' löschen');
+        entfernen.onclick=()=>{
+          if(!confirm('„'+titel+'“ aus deinen Entwürfen löschen?'))return;
+          archiv.entfernen(key);
+          if(key===id) wechseln(Plan.original(),'Originalgrundriss');
+          archivZeigen();
+        };
+        row.append(entfernen);
+      }
+      box.append(row);
+    }
+    zeile('','Originalgrundriss',Plan.original());
+    for(const [key,wert] of archiv.liste) zeile(key,wert.name,wert.plan);
+    $('p-dateiname').value=id||geteilt?name:neuerName();
+    $('p-umbenennen').disabled=!id;$('p-reset').hidden=!id;
+    if(!$('p-archiv').open)$('p-archiv').showModal();
+  }
+  $('p-entwuerfe').onclick=archivZeigen;
+  function neueDatei(neu,titel) {
+    wechseln(neu,titel,formatNr());sichern();$('p-archiv').close();
+    if(lokal)meldung('„'+titel+'“ lokal gespeichert.');
+  }
+  $('p-benennung').onsubmit=e=>{
+    e.preventDefault();const eingabe=kurz($('p-dateiname').value);
+    neueDatei(kopie(plan),eingabe===name?kurz(name.slice(0,42)+' – Kopie'):eingabe||neuerName());
+  };
+  $('p-umbenennen').onclick=()=>{name=kurz($('p-dateiname').value)||name;sichern();$('p-archiv').close();};
+  $('p-leer').onclick=()=>neueDatei({waende:[],raeume:[]},neuerName());
+  for(const b of $('p-beispiele').querySelectorAll('button')) b.onclick=()=>neueDatei(Plan.beispiel(b.dataset.beispiel),b.textContent);
+  $('p-reset').onclick=()=>{modus('wahl');einsetzen(Plan.original());$('p-archiv').close();einpassen();meldung('Original wiederhergestellt. Mit Rückgängig kommst du zurück.');};
+  $('p-import').onclick=()=>{$('p-archiv').close();$('p-datei').click();};
+  $('p-datei').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;e.target.value='';
+    try {
+      if(f.size>262144)throw new Error();
+      const neu=Plan.lesen(JSON.parse(await f.text()));
+      neueDatei(neu.plan,neu.name);
+    } catch {meldung('Import fehlgeschlagen. Bitte eine gültige Wukania-JSON-Datei wählen.',true);}
+  };
+  $('p-teilen').onclick=async()=>{
+    $('p-url').value='Link wird erstellt …';$('p-kopieren').disabled=true;$('p-kopieren').textContent='Link kopieren';
+    $('p-ausgabe').showModal();
+    try {$('p-url').value=await archiv.link(name,plan);$('p-kopieren').disabled=false;}
+    catch {$('p-url').value='Bitte stattdessen die JSON-Datei weitergeben.';}
+  };
+  $('p-url').onclick=e=>e.target.select();
+  $('p-kopieren').onclick=async()=>{
+    const input=$('p-url');let ok=false;
+    try {await navigator.clipboard.writeText(input.value);ok=true;}
+    catch {input.focus();input.select();try{ok=document.execCommand('copy');}catch{ /* manuell kopieren */ }}
+    $('p-kopieren').textContent=ok?'Kopiert ✓':'Markierten Link kopieren';
+  };
+  $('p-json').onclick=()=>archiv.json(name,plan);
+  $('p-png').onclick=async()=>{try{await archiv.png(name,daten);}catch(e){$('p-ausgabe').close();meldung(e.message,true);}};
+  async function linkLaden() {
+    if(!location.hash.startsWith('#entwurf='))return false;
+    try {
+      const neu=await archiv.ausLink(location.hash);
+      wechseln(neu.plan,neu.name,'',true);return true;
+    } catch {meldung('Der geteilte Grundriss konnte nicht geladen werden.',true);return false;}
+  }
+  window.addEventListener('hashchange',async()=>{if(await linkLaden()&&el.hidden)zeige3D?.(daten);});
+  $('bearbeiten').onclick=()=>{
+    hauptseite.inert=true;el.hidden=false;modus('wahl');kopf();einpassen();
+    canvas.focus({preventScroll:true});
+  };
+  $('p-drei').onclick=()=>{
+    abbrechen();el.hidden=true;hauptseite.inert=false;
+    zeige3D?.(veraendert?daten:null);veraendert=false;
+    $('bearbeiten').focus({preventScroll:true});
+  };
+  window.addEventListener('keydown',e=>{
+    if(el.hidden||document.querySelector('dialog[open]')||e.altKey)return;
+    if(e.target instanceof HTMLInputElement){if(e.key==='Enter'||e.key==='Escape')e.target.blur();return;}
+    const taste=e.key.toLowerCase();
+    if(e.ctrlKey||e.metaKey) {
+      if(taste==='z'||taste==='y'){e.preventDefault();$(taste==='y'||e.shiftKey?'p-redo':'p-undo').click();}
+      return;
+    }
+    if(taste==='escape')modus('wahl');
+    else if(taste==='delete'||taste==='backspace'){e.preventDefault();loeschen(wahl);}
+    else if(['arrowup','arrowleft','arrowright','arrowdown'].includes(taste)&&wahl?.w!==undefined) {
+      e.preventDefault();schieben(taste==='arrowup'||taste==='arrowleft'?-1:1);
+    } else if(taste==='+'||taste==='-') skalieren(taste==='+'?1.34:1/1.34);
+    else {
+      const werk={v:'wahl',w:'wand',t:'tuer',r:'raum',l:'weg',h:'hand'}[taste];
+      if(werk)modus(werk);
+    }
+  });
+  return {
+    async start(){
+      if(!await linkLaden()) {
+        const eintrag=archiv.liste.get(archiv.aktiv);
+        if(eintrag)wechseln(eintrag.plan,eintrag.name,archiv.aktiv);
+      }
+      document.fonts.ready.then(malen);
+    },
+    verbinden(fn){zeige3D=fn;veraendert=false;},
+    get name(){return name;},get daten(){return daten;},get geteilt(){return geteilt;}
+  };
+}
+
+const planer=erstelleEditor();
 function fertig() {
   $('laden').hidden = true;
   document.body.classList.remove('laedt');
@@ -5708,6 +6918,9 @@ function fertig() {
 function dachText(offen) {
   document.body.classList.toggle('offen', offen);
   $('ansicht').textContent = offen ? '2. Obergeschoss' : 'Außenansicht';
+  $('ansicht').title = offen ? planer.name : '';
+  if(offen && planer.name!=='Originalgrundriss') $('ansicht').dataset.plan='· '+planer.name;
+  else delete $('ansicht').dataset.plan;
   $('dach').querySelector('span').textContent = offen ? 'Dach aufsetzen' : 'Dach abnehmen';
   $('dach').setAttribute('aria-pressed', String(offen));
   $('vergleich').hidden = !offen;
@@ -5737,7 +6950,8 @@ function ersatz(fehler) {
   $('modell').hidden = true;
   $('fehler').hidden = false;
   $('hinweis').textContent = 'Die 3D-Ansicht benötigt WebGL 2. Hier kannst du zwischen Foto und Grundriss wechseln.';
-  for (const el of document.querySelectorAll('.leiste > :not(#dach), #kompass, #massstab, .hilfezeile')) el.hidden = true;
+  for (const el of document.querySelectorAll('.leiste > :not(#dach,#bearbeiten), #kompass, #massstab, .hilfezeile')) el.hidden = true;
+  $('p-drei-text').textContent='Zurück';
   function anzeigen(offen) {
     dachText(offen);
     $('ersatzbild').src = offen ? eingebettet.plan : eingebettet.foto;
@@ -5745,9 +6959,12 @@ function ersatz(fehler) {
   }
   $('dach').onclick = () => anzeigen(!document.body.classList.contains('offen'));
   anzeigen(false);
+  planer.verbinden(()=>anzeigen(false));
   fertig();
+  if(planer.geteilt)$('bearbeiten').click();
 }
 async function starten() {
+  await planer.start();
   const bilder = {};
   await Promise.all(Object.entries(eingebettet).map(async ([name,src]) => {
     if (name === 'plan' || name === 'foto') return;
